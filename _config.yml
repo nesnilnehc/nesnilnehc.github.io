@@ -25,7 +25,7 @@ description: >- # 忽略换行直到 "baseurl:"
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://nesnilnehc.top" # the base hostname & protocol for your site
 lang: zh-CN
-logo: /assets/images/avatar-2023.jpg
+logo: /assets/images/avatar-2024.png
 twitter_username: nesnilnehc
 github_username:  nesnilnehc
 

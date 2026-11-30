@@ -1,0 +1,231 @@
+.post-content .book-shelf {
+  border-top: 1px solid var(--journal-rule);
+}
+
+.post-content .book-shelf .collection-group-heading {
+  margin: 0;
+  padding: 0.8rem 0 0.35rem;
+  border-bottom: 1px solid var(--journal-rule);
+  color: var(--journal-accent);
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-content .book-entry {
+  grid-template-columns: minmax(3.15rem, 4rem) minmax(0, 1fr);
+  gap: 0.35rem clamp(0.8rem, 2.5vw, 1.8rem);
+  padding-block: clamp(1rem, 2.2vw, 1.5rem);
+  border-bottom-color: var(--journal-rule);
+}
+
+.book-entry__index {
+  color: var(--journal-muted);
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-entry__title-group {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.post-content .book-entry h2 {
+  color: var(--journal-ink);
+  font-size: clamp(1.13rem, 1.85vw, 1.38rem);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.book-entry__tags li {
+  border-color: var(--journal-rule);
+  border-radius: 2px;
+  color: var(--journal-ink);
+  background: var(--journal-quiet);
+}
+
+.book-entry__meta {
+  margin: 0;
+  gap: 0.32rem 0.75rem;
+}
+
+.book-entry__meta dt {
+  color: var(--journal-accent);
+}
+
+.book-entry__meta dd {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.book-entry__note {
+  display: block;
+  max-width: 42em;
+  margin: 0.35rem 0 0;
+  padding: 0.2rem 0 0.2rem 0.75rem;
+  border-left: 1px solid var(--journal-rule);
+  color: var(--journal-ink);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+@media (min-width: 721px) {
+  .post-content .book-entry {
+    grid-template-columns: 4rem minmax(0, 1fr) minmax(10.5rem, 24%);
+  }
+
+  .book-entry__meta {
+    display: grid;
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    align-content: start;
+    padding-inline-start: clamp(0.75rem, 2vw, 1.25rem);
+    border-inline-start: 1px solid var(--journal-rule);
+  }
+}
+
+@media (max-width: 720px) {
+  .book-entry__note {
+    font-size: 0.88rem;
+  }
+}
+
+.post-content .poetry-tools {
+  gap: 1.15rem;
+  padding: clamp(0.8rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--journal-rule);
+  border-radius: 0;
+  background: var(--journal-quiet);
+}
+
+.poetry-filter__label {
+  color: var(--journal-accent);
+  font-weight: 700;
+}
+
+.poetry-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 1rem 0;
+  padding: 0.35rem 0 0;
+  overflow: visible;
+}
+
+.poetry-timeline__all {
+  justify-self: start;
+  min-height: 2.75rem;
+}
+
+.poetry-timeline__period {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.45rem 0.1rem 0;
+  border-color: var(--journal-rule);
+  color: var(--journal-ink);
+}
+
+.poetry-timeline__period::before {
+  border-color: var(--journal-accent);
+  background: var(--journal-paper);
+}
+
+.poetry-timeline__period:is(:hover, :focus-visible, .is-active) {
+  color: var(--journal-accent);
+}
+
+.poetry-timeline__period:is(:hover, :focus-visible, .is-active)::before {
+  background: var(--journal-accent);
+}
+
+.poetry-timeline__name {
+  font-family: var(--heading-font);
+  font-size: clamp(0.97rem, 1.75vw, 1.17rem);
+  line-height: 1.25;
+}
+
+.poetry-timeline__years {
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.poetry-filter__button {
+  border-color: var(--journal-rule);
+  border-radius: 2px;
+  color: var(--journal-ink);
+}
+
+.poetry-filter__button:is(:hover, :focus-visible, .is-active) {
+  border-color: var(--journal-accent);
+  color: var(--journal-deep);
+  background: var(--journal-paper);
+}
+
+.poetry-results [data-poetry-result-count],
+.poetry-entry__index {
+  color: var(--journal-accent);
+}
+
+.poetry-shelf {
+  border-top-color: var(--journal-rule);
+}
+
+.poetry-entry {
+  border-bottom-color: var(--journal-rule);
+}
+
+.poetry-entry__index {
+  border-right-color: var(--journal-rule);
+  font-variant-numeric: tabular-nums;
+}
+
+.poetry-entry__title {
+  color: var(--journal-ink);
+  font-size: clamp(1.17rem, 2.1vw, 1.45rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.poetry-entry__summary:is(:hover, :focus-visible) :is(.poetry-entry__title, .poetry-entry__toggle) {
+  color: var(--journal-accent);
+}
+
+.poetry-entry__type {
+  border-color: var(--journal-rule);
+  border-radius: 2px;
+  color: var(--journal-ink);
+}
+
+.poetry-entry[open] {
+  background: var(--journal-paper);
+}
+
+.poetry-entry__body {
+  padding-block-start: 0.75rem;
+  border-top: 1px solid var(--journal-rule);
+}
+
+.poetry-entry__text {
+  max-width: 36em;
+  color: var(--journal-ink);
+}
+
+.poetry-entry__text--translation {
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .poetry-timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .poetry-timeline__all {
+    margin-inline-end: 0.25rem;
+  }
+
+  .poetry-timeline__years {
+    font-size: 0.67rem;
+    line-height: 1.4;
+  }
+}

@@ -4,8 +4,6 @@ layout: default
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
 
   <header class="post-header">
-    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-    {%- if page.description -%}<p class="post-deck">{{ page.description }}</p>{%- endif -%}
     <p class="post-meta">
       {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
@@ -27,6 +25,8 @@ layout: default
       {%- endif -%}
       {%- if page.article_type -%}<span class="post-type">{% include article-type-label.html type=page.article_type %}</span>{%- endif -%}
     </p>
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    {%- if page.description -%}<p class="post-deck">{{ page.description }}</p>{%- endif -%}
     {%- if page.update_note -%}
       <p class="update-note"><strong>更新说明：</strong>{{ page.update_note }}</p>
     {%- endif -%}

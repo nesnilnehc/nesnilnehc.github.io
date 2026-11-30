@@ -12,8 +12,8 @@ sidebar: false
 <div class="archive-index">
   {% for year in posts_by_year %}
     <section>
-      <h2>{{ year.name }} <span>{{ year.items.size }}</span></h2>
-      {% include post-list.html posts=year.items %}
+      <h2>{{ year.name }} <span>{{ year.items.size }} 篇</span></h2>
+      {% include post-list.html posts=year.items heading='h3' %}
     </section>
   {% endfor %}
 </div>

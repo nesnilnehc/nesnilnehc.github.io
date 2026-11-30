@@ -3,7 +3,7 @@
 
   {%- include head.html -%}
 
-  <body>
+  <body{% if page.url == "/" %} class="home-issue"{% endif %}>
 
     <a class="skip-link" href="#main-content">跳到正文</a>
 

@@ -78,15 +78,31 @@ test('short viewports can scroll to the last link and the menu is keyboard acces
   assert.equal(new URL(page.url()).pathname, '/about/');
 });
 
-test('home action labels fit on narrow screens and desktop links remain visible', async t => {
-  const mobile = await open(t, 320);
-  for (const link of await mobile.locator('.home-intro__actions a').all()) {
-    assert(await link.evaluate(element => {
-      const text = document.createRange();
-      text.selectNodeContents(element);
-      return text.getClientRects().length === 1;
-    }), 'Each home action label should fit on one line');
-  }
+test('the home feature is readable and reachable at 320px and desktop navigation remains visible', async t => {
+  const mobile = await open(t, 320, { javaScriptEnabled: false, reducedMotion: 'reduce' });
+  const story = mobile.getByRole('link', { name: /PostgreSQL ctid 实战/ });
+  assert(await story.isVisible());
+  const textFits = await story.evaluate(element => {
+    const text = document.createRange();
+    text.selectNodeContents(element);
+    const lines = Array.from(text.getClientRects());
+    return lines.length > 0 && lines.every(line => line.left >= 0 && line.right <= innerWidth);
+  });
+  assert(textFits, 'the featured article link must fit within the viewport');
+
+  const proof = mobile.locator('details').filter({ hasText: '查看实测记录' });
+  assert.equal(await proof.getAttribute('open'), null);
+  await proof.getByText('查看实测记录', { exact: true }).press('Enter');
+  assert.notEqual(await proof.getAttribute('open'), null);
+  const articlePath = await story.getAttribute('href');
+  assert.equal(articlePath, '/tech/postgresql-ctid/');
+  const evidence = proof.getByRole('link', { name: '看原文的完整记录' });
+  await Promise.all([
+    mobile.waitForURL(url => url.pathname === articlePath && Boolean(url.hash)),
+    evidence.press('Enter'),
+  ]);
+  const section = decodeURIComponent(new URL(mobile.url()).hash.slice(1));
+  assert.equal(await mobile.getByRole('heading', { name: '什么时候 ctid 会变' }).getAttribute('id'), section);
 
   const desktop = await open(t, 1024);
   const header = desktop.locator('.site-header');

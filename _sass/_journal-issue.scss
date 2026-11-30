@@ -1,0 +1,219 @@
+.home-issue .page-content {
+  padding-top: clamp(23px, 3.4vw, 44px);
+}
+
+.issue-intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.issue-intro h1 {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.2rem, 1.8vw, 1.53rem);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.issue-intro p {
+  max-width: 36em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.issue-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: 1.2rem clamp(1.1rem, 4.8vw, 4rem);
+  padding-block: clamp(1.5rem, 3.8vw, 3.35rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.issue-feature__date {
+  margin: 0 0 clamp(0.85rem, 1.8vw, 1.35rem);
+  color: var(--muted);
+  font: 500 0.81rem/1.4 var(--mono-font);
+  letter-spacing: 0.025em;
+}
+
+.issue-feature h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2.85rem, 4.85vw, 4.25rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.052em;
+}
+
+.issue-feature__deck {
+  max-width: 27em;
+  margin: 0.95rem 0 1.25rem;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.35vw, 1.06rem);
+  line-height: 1.68;
+}
+
+.issue-feature__story,
+.issue-feature__story:visited {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.8rem;
+  padding-bottom: 0.36rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent-dark);
+  font-size: clamp(0.86rem, 1.2vw, 1rem);
+  font-weight: 650;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.issue-feature__story:hover {
+  border-bottom-color: var(--accent);
+  text-decoration: none;
+}
+
+.issue-proof {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(13px, 2.2vw, 27px);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.issue-proof__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.8rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-style: normal;
+  line-height: 1.55;
+}
+
+.issue-proof :is(code, pre) {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font-family: var(--mono-font);
+}
+
+.issue-proof__motion {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.34rem 0;
+}
+
+.issue-proof__plate {
+  display: grid;
+  grid-template-columns: auto max-content minmax(30px, 1fr);
+  align-items: center;
+  gap: clamp(0.45rem, 1.6vw, 1.2rem);
+  min-width: 0;
+  padding-block: clamp(0.65rem, 2vw, 1.2rem);
+}
+
+.issue-proof__plate + .issue-proof__plate {
+  border-top: 1px solid var(--line);
+}
+
+.issue-proof__plate > span {
+  color: var(--muted);
+  font-size: 0.77rem;
+  white-space: nowrap;
+}
+
+.issue-proof__plate code {
+  font-size: clamp(1.2rem, 2.55vw, 2.05rem);
+  font-weight: 550;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.issue-proof__slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.18rem, 0.5vw, 0.4rem);
+}
+
+.issue-proof__slots > * {
+  height: clamp(0.45rem, 1.2vw, 0.8rem);
+  box-sizing: border-box;
+  border: 1px solid #aaa091;
+}
+
+.issue-proof__slots > b {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.issue-proof__details {
+  border-top: 1px solid var(--line);
+  color: inherit;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.issue-proof__details summary {
+  width: fit-content;
+  padding: 0.7rem 0 0.2rem;
+  color: var(--accent-dark);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.issue-proof__details p {
+  margin: 0.45rem 0 0.55rem;
+}
+
+.issue-proof__details a,
+.issue-proof__details a:visited {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.home-issue .home-section {
+  padding-top: clamp(1.8rem, 3.45vw, 3rem);
+}
+
+.home-issue .home .post-entry:first-child .post-entry__title {
+  font-size: clamp(1.22rem, 2.2vw, 1.58rem);
+}
+
+@media (max-width: 740px) {
+  .issue-intro {
+    display: block;
+  }
+
+  .issue-intro p {
+    margin-top: 0.45rem;
+  }
+
+  .issue-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .issue-feature h2 {
+    font-size: clamp(2.55rem, 9.3vw, 3.65rem);
+  }
+
+  .issue-feature__deck {
+    margin: 0.8rem 0 0.95rem;
+  }
+}

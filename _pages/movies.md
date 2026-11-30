@@ -8,8 +8,12 @@ sidebar: false
 collection_analytics: true
 ---
 
-<section class="movie-profile" aria-label="影视取向">
-  <p>我偏爱那些把选择、尊严、天赋、骗局、机会、困境、出走和日常连接拍得具体的影视作品。它们可以温柔，也可以锋利；重要的是让我重新看见一个人怎样在时代、关系和制度里保住自己的判断。</p>
+<section class="movie-profile" aria-label="影视取向" markdown="1">
+
+我偏爱那些把选择、尊严、天赋、骗局、机会、困境、出走和日常连接拍得具体的影视作品。它们可以温柔，也可以锋利；重要的是让我重新看见一个人怎样在时代、关系和制度里保住自己的判断。
+
+[直接浏览作品](#movie-collection){:.movie-works-link}
+
 </section>
 
 {% assign movie_types = "" | split: "" %}
@@ -108,7 +112,7 @@ collection_analytics: true
 
 {% include collection-analytics.html kind="movie" %}
 
-<section class="movie-shelf" aria-label="喜欢的影视">
+<section id="movie-collection" class="movie-shelf" aria-label="喜欢的影视" tabindex="-1">
   {% for movie in movies_by_premiere %}
   {% if movie.directors %}
     {% assign movie_credit_names = movie.directors %}

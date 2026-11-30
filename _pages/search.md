@@ -6,7 +6,7 @@ nav_order: 5
 sidebar: false
 ---
 
-<main class="search-page">
+<div class="search-page">
   <header class="search-page__intro">
     <p class="search-page__kicker">全站索引</p>
     <h1>搜索</h1>
@@ -34,7 +34,7 @@ sidebar: false
   <div id="search-results" class="search-results" aria-live="polite" aria-atomic="false">
     <p class="search-tip">输入至少两个字符开始搜索。</p>
   </div>
-</main>
+</div>
 
 {%- include search-data.html -%}
 <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>

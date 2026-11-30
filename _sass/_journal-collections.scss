@@ -1,0 +1,335 @@
+.content-wrapper--wide .main-content > .post:has(.collection-summary) {
+  --ink: var(--journal-ink);
+  --muted: var(--journal-muted);
+  --paper: var(--journal-paper);
+  --surface: var(--journal-quiet);
+  --line: var(--journal-rule);
+  --accent: var(--journal-accent);
+  --accent-dark: var(--journal-deep);
+  --signal: var(--journal-accent);
+  max-width: 1040px;
+}
+
+.post:has(.collection-summary) > .post-header {
+  padding-bottom: clamp(12px, 2vw, 23px);
+  border-color: var(--journal-rule);
+}
+
+.post:has(.collection-summary) > .post-header::after {
+  width: 2.4rem;
+  height: 1px;
+  background: var(--journal-accent);
+}
+
+.post:has(.collection-summary) > .post-header .post-title {
+  color: var(--journal-ink);
+  font-size: clamp(2.05rem, 4.65vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.post:has(.collection-summary) > .post-content {
+  margin-top: 0.75rem;
+}
+
+.post-content :is(.movie-profile, .music-profile, .album-profile, .book-profile, .poetry-profile) {
+  margin-top: 0;
+  padding-block: 0.35rem 0.15rem;
+}
+
+.post-content :is(.movie-profile, .music-profile, .album-profile, .book-profile, .poetry-profile) > p {
+  color: var(--journal-muted);
+  font-size: clamp(0.98rem, 1.45vw, 1.075rem);
+  line-height: 1.75;
+}
+
+.post-content .collection-summary {
+  align-items: baseline;
+  gap: 0.35rem clamp(1.05rem, 3vw, 2.25rem);
+  margin: 1rem 0 0;
+  padding: 0.6rem clamp(0.65rem, 2vw, 1.25rem);
+  border-color: var(--journal-rule);
+  background: var(--journal-quiet);
+}
+
+.collection-summary__value {
+  color: var(--journal-deep);
+  font-size: clamp(1.15rem, 1.9vw, 1.42rem);
+}
+
+.collection-summary__label {
+  color: var(--journal-muted);
+}
+
+.collection-summary > .analytics-text-button {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--journal-rule);
+  color: var(--journal-accent);
+  background: var(--journal-paper);
+  font-weight: 650;
+}
+
+.collection-summary > .analytics-text-button:hover {
+  border-color: var(--journal-accent);
+}
+
+.post:has(.collection-summary) .collection-filters {
+  gap: 0.5rem;
+  margin-block: 0.95rem 0;
+  padding: 0.2rem 0 0.7rem;
+}
+
+.collection-filters :is(.movie-filter__button, .music-filter__button, .book-filter__button) {
+  border-color: var(--journal-rule);
+  color: var(--journal-ink);
+}
+
+.collection-filters :is(.movie-filter__button, .music-filter__button, .book-filter__button):is(.is-active, :hover) {
+  border-color: var(--journal-accent);
+  color: var(--journal-deep);
+  background: var(--journal-quiet);
+}
+
+.collection-filters :is(.movie-filter__toggle, .music-filter__toggle, .book-filter__toggle) {
+  color: var(--journal-accent);
+}
+
+.music-collection-nav {
+  align-items: stretch;
+  gap: 0;
+  margin-block: 0.6rem 0;
+  border-color: var(--journal-rule);
+  border-radius: 2px;
+  background: transparent;
+}
+
+.music-collection-nav a {
+  border-radius: 0;
+  color: var(--journal-ink);
+}
+
+.music-collection-nav a.is-active {
+  color: var(--journal-deep);
+  background: var(--journal-quiet);
+  box-shadow: inset 0 -1px var(--journal-accent);
+}
+
+.music-collection-nav a:not(.is-active):hover {
+  background: var(--journal-quiet);
+}
+
+.post-content .collection-analytics {
+  --ink: var(--journal-ink);
+  --muted: var(--journal-muted);
+  --paper: var(--journal-quiet);
+  --surface: var(--journal-paper);
+  --line: var(--journal-rule);
+  --accent: var(--journal-accent);
+  --accent-dark: var(--journal-deep);
+  --signal: var(--journal-accent);
+}
+
+[data-collection-analytics="music"] .collection-analytics__card,
+.collection-analytics[data-collection-analytics="movie"] {
+  border-color: var(--line);
+}
+
+.movie-shelf:not(.album-shelf) {
+  align-items: start;
+  gap: 0 1.5rem;
+  border-top-color: var(--journal-rule);
+  scroll-margin-top: 1rem;
+}
+
+.movie-works-link,
+.movie-works-link:visited {
+  display: inline-block;
+  margin-top: 0.55rem;
+  color: var(--journal-accent);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.post-content .movie-shelf:not(.album-shelf) > .movie-entry {
+  grid-template-columns: minmax(0, 6.8rem) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(0.7rem, 2vw, 1.4rem);
+  padding-block: clamp(0.9rem, 2.4vw, 1.6rem);
+  border-bottom-color: var(--journal-rule);
+}
+
+.movie-shelf:not(.album-shelf) .movie-entry__poster {
+  max-width: none;
+  border: 0;
+  border-radius: 1px;
+  background: var(--journal-quiet);
+}
+
+.post-content :is(.movie-shelf, .music-shelf) .movie-entry h2,
+.post-content .music-shelf .music-entry h2 {
+  margin: 0;
+  color: var(--journal-ink);
+  font-size: clamp(1.12rem, 1.75vw, 1.42rem);
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.post-content :is(.movie-entry__tags, .music-entry__tags) li {
+  border-color: var(--journal-rule);
+  color: var(--journal-muted);
+  background: var(--journal-quiet);
+}
+
+.movie-shelf .collection-group-heading,
+.music-shelf .collection-group-heading {
+  grid-column: 1 / -1;
+  color: var(--journal-accent);
+}
+
+.post-content .movie-shelf > .collection-group-heading {
+  margin: 0;
+  padding: 0.65rem 0 0.4rem;
+}
+
+.music-shelf {
+  border-top-color: var(--journal-rule);
+}
+
+.post-content .music-shelf .music-entry {
+  border-bottom-color: var(--journal-rule);
+}
+
+.movie-shelf:not(.album-shelf) .movie-entry__index,
+.music-shelf .music-entry__index {
+  color: var(--journal-accent);
+  font-family: var(--mono-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.album-shelf {
+  align-items: start;
+  border-top-color: var(--journal-rule);
+}
+
+.post-content .album-shelf .album-entry:not([hidden]) {
+  display: block;
+  min-width: 0;
+  padding: clamp(1.1rem, 2.35vw, 1.8rem) 0 1.45rem;
+  border-color: var(--journal-rule);
+}
+
+.album-shelf .movie-entry__media {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.05rem 0.5rem;
+  max-width: 25rem;
+  margin-bottom: 0.8rem;
+}
+
+.album-shelf .album-entry__cover {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 0.4rem;
+  border: 0;
+  border-radius: 1px;
+  background: var(--journal-quiet);
+}
+
+.album-shelf .movie-entry__index {
+  color: var(--journal-accent);
+  font-family: var(--mono-font);
+}
+
+.album-shelf .movie-entry__title-group {
+  margin-bottom: 0.6rem;
+}
+
+.post-content .album-shelf .album-entry h2 {
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  line-height: 1.18;
+}
+
+.album-shelf .movie-entry__meta {
+  margin-top: 0.6rem;
+}
+
+@media (min-width: 900px) {
+  .post-content:has(> .movie-profile) {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    grid-template-areas:
+      "profile profile"
+      "summary summary"
+      "filters analytics"
+      "filters works";
+    align-items: start;
+    column-gap: clamp(1.3rem, 3vw, 2rem);
+  }
+
+  .post-content:has(> .movie-profile) .movie-profile {
+    grid-area: profile;
+  }
+
+  .post-content:has(> .movie-profile) .collection-summary {
+    grid-area: summary;
+  }
+
+  .post:has(.movie-profile) .collection-filters {
+    grid-area: filters;
+    padding: 0.8rem;
+    border-top: 1px solid var(--journal-rule);
+    background: var(--journal-quiet);
+  }
+
+  .post-content:has(> .movie-profile) .movie-filter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .post-content:has(> .movie-profile) .movie-filter__toggle {
+    grid-column: 1;
+  }
+
+  .post-content:has(> .movie-profile) .collection-analytics {
+    grid-area: analytics;
+    margin-top: 0.85rem;
+  }
+
+  .movie-shelf:not(.album-shelf) {
+    grid-area: works;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .post-content .movie-shelf:not(.album-shelf) > .movie-entry {
+    grid-template-columns: minmax(0, 7.4rem) minmax(0, 1fr);
+    align-content: start;
+  }
+}
+
+@media (min-width: 700px) {
+  .post-content .album-shelf .album-entry:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, clamp(13rem, 25vw, 19rem)) minmax(0, 1fr);
+    align-content: start;
+    column-gap: clamp(1.25rem, 4vw, 2.8rem);
+  }
+
+  .album-shelf .movie-entry__media {
+    align-self: start;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-content .movie-shelf:not(.album-shelf) > .movie-entry {
+    grid-template-columns: minmax(0, 5.1rem) minmax(0, 1fr);
+  }
+
+  .collection-summary > .analytics-text-button {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,68 @@
+---
+layout: default
+---
+
+<article class="about-page" aria-labelledby="about-name">
+  <header class="about-cover">
+    <div class="about-cover__copy">
+      <h1 id="about-name">{{ site.social.name | escape }}</h1>
+      <div class="about-cover__deck">{{ content }}</div>
+    </div>
+    <div class="about-cover__portrait">
+      <img src="{{ site.logo | relative_url }}" alt="坐在墙头的彩色牛虻" width="1024" height="1024">
+    </div>
+  </header>
+
+  <div class="about-projects">
+    <section class="about-project" aria-labelledby="了解-ai-如何改变软件">
+      <h2 id="了解-ai-如何改变软件">了解 AI 如何改变软件</h2>
+      <a class="about-project__name" href="https://ai-era-software.nesnilnehc.top">
+        <span>AI 重构软件 · 一手材料</span><span aria-hidden="true">↗</span>
+      </a>
+      <p>按主题查阅论文、协议规范和工程实践，了解 AI 对开发方式、应用形态、安全治理和商业组织的影响。每条材料附有摘要和原文链接，也可以按概念或工具搜索。</p>
+    </section>
+
+    <section class="about-project" aria-labelledby="在项目中使用-ai">
+      <h2 id="在项目中使用-ai">在项目中使用 AI</h2>
+      <a class="about-project__name" href="https://ai-cortex.nesnilnehc.top/">
+        <img src="{{ '/assets/images/ai-cortex.svg' | relative_url }}?v=20261023-core" alt="" width="36" height="36">
+        <span>AI Cortex</span><span aria-hidden="true">↗</span>
+      </a>
+      <p>用于软件交付和项目治理的开源资产库。提供可执行技能、文档规格、协作协议和质量规则，覆盖需求整理、方案设计、代码审查和发布。</p>
+      <a class="about-project__source" href="https://github.com/nesnilnehc/ai-cortex">GitHub 源码与安装说明 <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+
+  <section class="about-reading" aria-labelledby="about-reading-title">
+    <header class="about-section-heading">
+      <h2 id="about-reading-title">文章选读</h2>
+      <a href="{{ '/archive/' | relative_url }}">全部文章 <span aria-hidden="true">→</span></a>
+    </header>
+    <ul>
+      <li>
+        <a href="{{ '/tech/postgresql-ctid/' | relative_url }}">PostgreSQL ctid 实战</a>
+        <p>在没有主键的表上实测去重、分批和定点删改，记录物理行地址的失效条件。</p>
+      </li>
+      <li>
+        <a href="{{ '/tech/using-plantuml-mermaid-flowchart-and-graphviz/' | relative_url }}">技术图表选型</a>
+        <p>从表达顺序、交互、状态或结构的任务出发，比较不同工具。</p>
+      </li>
+      <li>
+        <a href="{{ '/tutorials/2025/01/14/jekyll-blog-optimization.html' | relative_url }}">把 Jekyll 博客改造成易用的内容站</a>
+        <p>用本站为例，处理文章难找、字段混乱和线上样式不一致的问题。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="about-contact" aria-labelledby="联系方式">
+    <div>
+      <h2 id="联系方式">联系方式</h2>
+      <ul>
+        <li><a href="https://github.com/nesnilnehc">GitHub</a></li>
+        <li><a href="https://twitter.com/nesnilnehc">Twitter</a></li>
+        <li><a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a></li>
+      </ul>
+    </div>
+    <p>本站使用 Jekyll 构建，由 GitHub Actions 部署到 GitHub Pages。</p>
+  </section>
+</article>

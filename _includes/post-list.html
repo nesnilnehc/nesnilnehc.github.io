@@ -1,4 +1,5 @@
 {%- assign posts = include.posts -%}
+{%- assign heading = include.heading | default: 'h2' -%}
 {%- if posts.size > 0 -%}
   <div class="post-entries">
     {%- for post in posts limit: include.limit -%}
@@ -9,7 +10,7 @@
             <span>{% include article-type-label.html type=post.article_type %}</span>
           {%- endif -%}
         </div>
-        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <{{ heading }} class="post-entry__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></{{ heading }}>
         <p>{{ post.description | default: post.excerpt | strip_html | truncate: 180 }}</p>
         {%- if post.tags.size > 0 -%}
           <div class="tag-list" aria-label="文章标签">

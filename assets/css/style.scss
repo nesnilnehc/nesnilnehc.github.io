@@ -1926,16 +1926,6 @@ input:focus-visible,
   padding-top: 48px;
 }
 
-.section-kicker {
-  margin: 0 0 8px;
-  color: var(--signal);
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
 .page-intro {
   max-width: 680px;
   margin: -12px 0 48px;
@@ -2001,37 +1991,6 @@ input:focus-visible,
   min-height: 32px;
   color: var(--accent);
   border-bottom: 1px solid currentColor;
-}
-
-.home-intro {
-  min-height: 440px;
-  padding: 76px 0 64px;
-  box-sizing: border-box;
-  border-bottom: 1px solid var(--line);
-
-  h1 {
-    max-width: 780px;
-    margin: 0;
-    color: var(--ink);
-    font-size: 58px;
-    line-height: 1.08;
-    font-weight: 700;
-  }
-
-  > p:not(.section-kicker) {
-    max-width: 650px;
-    margin: 28px 0 0;
-    color: var(--muted);
-    font-size: 19px;
-    line-height: 1.8;
-  }
-}
-
-.home-intro__actions {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-top: 32px;
 }
 
 .home-section {
@@ -2251,10 +2210,6 @@ input:focus-visible,
     color: #cbd4ce;
   }
 
-  .section-kicker {
-    color: #8dcaae;
-  }
-
   .secondary-action {
     color: #fff;
     border-color: #aab8af;
@@ -2294,7 +2249,7 @@ input:focus-visible,
     font-size: 23px;
   }
 
-  p:not(.section-kicker) {
+  p {
     min-height: 48px;
     color: var(--muted);
   }
@@ -2410,15 +2365,6 @@ input:focus-visible,
     margin-left: auto;
   }
 
-  .home-intro {
-    min-height: 380px;
-    padding: 48px 0;
-
-    h1 {
-      font-size: 42px;
-    }
-  }
-
   .subscribe-band {
     align-items: start;
     flex-direction: column;
@@ -2437,25 +2383,6 @@ input:focus-visible,
 
   .page-content {
     padding-top: 32px;
-  }
-
-  .home-intro {
-    min-height: 330px;
-    padding: 36px 0;
-
-    h1 {
-      font-size: 34px;
-      line-height: 1.16;
-    }
-
-    > p:not(.section-kicker) {
-      font-size: 16px;
-    }
-  }
-
-  .home-intro__actions {
-    flex-wrap: wrap;
-    gap: 12px 18px;
   }
 
   .home-section {
@@ -2537,3 +2464,9 @@ input:focus-visible,
     animation-iteration-count: 1 !important;
   }
 }
+
+@import "journal-preview";
+@import "journal-issue";
+@import "journal-collections";
+@import "journal-reading-collections";
+@import "journal-about";

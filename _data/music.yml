@@ -1,4 +1,36 @@
 ---
+- title: 我的新衣
+  id: vava-wo-de-xin-yi
+  count: 1
+  original_title: 我的新衣
+  artist: VAVA; Ty.; Nina Wang
+  artists:
+  - VAVA
+  - Ty.
+  - Nina Wang
+  lyricists:
+  - VAVA
+  - Ty.
+  composers:
+  - Kas$
+  - Double G
+  release_title: '21'
+  date: '2017-10-06'
+  date_label: 专辑发行
+  languages:
+  - zh
+  primary_genre: hip-hop
+  genres: []
+  tags:
+  - collaboration
+  note: 编曲采样了京剧《卖水》选段。
+  listen_links:
+  - label: Apple Music
+    url: https://music.apple.com/cn/song/1825109868
+  - label: Spotify
+    url: https://open.spotify.com/track/5niM6lJfvJeke1SlWTQeBQ
+  - label: YouTube
+    url: https://www.youtube.com/watch?v=oa0xeQ2GYWk
 - title: Any Song
   id: zico-any-song
   count: 1

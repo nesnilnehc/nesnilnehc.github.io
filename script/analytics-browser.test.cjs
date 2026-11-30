@@ -7,6 +7,20 @@ const url = process.env.TEST_URL || 'http://127.0.0.1:4173';
 before(async () => { browser = await chromium.launch({headless:true}); });
 after(async () => { await browser.close(); });
 
+function parseRecordedCount(value) {
+  if (!/^[0-9]+$/.test(value ?? '')) return null;
+  const count = Number(value);
+  return Number.isSafeInteger(count) ? count : null;
+}
+
+async function readCounts(entries, kind) {
+  const recorded = await entries.evaluateAll(
+    (rows, attribute) => rows.map(row => row.getAttribute(attribute)),
+    `data-${kind}-count`
+  );
+  return recorded.map(parseRecordedCount);
+}
+
 async function open(kind, viewport = {width:1440,height:1000}) {
   const page = await browser.newPage({viewport});
   const errors = [];
@@ -23,7 +37,7 @@ async function open(kind, viewport = {width:1440,height:1000}) {
     await page.keyboard.press('Enter');
     assert(await panel.isVisible());
   }
-  const counts = await page.locator('.'+kind+'-entry').evaluateAll((entries,prefix)=>entries.map(e=>Number(e.dataset[prefix+'Count'])),kind);
+  const counts = await readCounts(page.locator(`.${kind}-entry`), kind);
   return {page, errors, counts};
 }
 
@@ -31,7 +45,7 @@ test('music: distribution and three favorites in one card, with selection and na
   const {page, errors, counts} = await open('music');
   assert.equal(await page.locator('[data-analytics-metrics]').count(), 0);
   assert.equal(await page.locator('[data-analytics-scope]').innerText(), `全部收藏 · ${counts.length} 首`);
-  const favorites = counts.filter(count => count >= 2).sort((a, b) => b - a).slice(0, 3);
+  const favorites = counts.filter(count => count !== null && count >= 2).sort((a, b) => b - a).slice(0, 3);
   assert.deepEqual(await page.locator('.like-ranking__count').allTextContents(), favorites.map(count => `${count} 次`));
   const card = page.locator('.collection-analytics__card');
   const chart = card.locator('[data-analytics-distribution]');
@@ -67,28 +81,33 @@ test('music: distribution and three favorites in one card, with selection and na
   assert(await ranking.isVisible(), 'the ranking remains visible after filtering');
   assert.equal(await page.locator('[data-count-choice][aria-pressed="true"]').count(),0);
   assert.match(await page.locator('[data-analytics-scope]').innerText(),/IU/);
-  const visible = await page.locator('.music-entry:visible').count();
-  assert(visible > 0 && visible < counts.length);
+  const visible = await readCounts(page.locator('.music-entry:visible'), 'music');
+  assert(visible.length > 0 && visible.length < counts.length);
   const chartTotal = await chart.locator('.like-distribution__value').evaluateAll(labels =>
     labels.reduce((total, label) => total + parseInt(label.textContent, 10), 0)
   );
-  assert.equal(chartTotal, visible);
+  assert.equal(chartTotal, visible.filter(count => count !== null).length);
   assert.deepEqual(errors,[]);
   await page.close();
 });
 
 test('movies: uniform data is not arbitrarily ranked, filter scope follows real list', async () => {
   const {page, errors, counts} = await open('movie');
-  assert.equal(await page.locator('[data-analytics-metrics] dd').first().textContent(),`${counts.reduce((a,b)=>a+b,0)} 次`);
-  if (counts.every(n=>n===1)) {
+  const metric = page.locator('[data-analytics-metrics] dd').first();
+  const validCounts = counts.filter(count => count !== null);
+  const total = validCounts.length ? `${validCounts.reduce((a, b) => a + b, 0)} 次` : '—';
+  assert.equal(await metric.textContent(), total);
+  if (validCounts.length && validCounts.every(count => count === 1)) {
     assert.equal(await page.locator('.like-ranking__row').count(),0);
     assert.match(await page.locator('[data-analytics-ranking]').innerText(),/所有作品均记录为 1 次/);
   }
   await page.locator('[data-movie-type-filter="film"]').click();
-  const n=await page.locator('.movie-entry:visible').count();
+  const visibleCounts = await readCounts(page.locator('.movie-entry:visible'), 'movie');
+  const n = visibleCounts.length;
   assert(n>0 && n<counts.length);
-  const total=await page.locator('.movie-entry:visible').evaluateAll(entries=>entries.reduce((sum,e)=>sum+Number(e.dataset.movieCount),0));
-  assert.equal(await page.locator('[data-analytics-metrics] dd').first().textContent(),`${total} 次`);
+  const validVisible = visibleCounts.filter(count => count !== null);
+  const visibleTotal = validVisible.length ? `${validVisible.reduce((a, b) => a + b, 0)} 次` : '—';
+  assert.equal(await metric.textContent(), visibleTotal);
   const choice = page.locator('[data-count-choice]').first();
   await choice.click();
   assert.equal(await choice.getAttribute('aria-pressed'), 'true');
@@ -142,6 +161,8 @@ test('invalid, zero and empty DOM fixtures never silently become zero likes', as
   await fixture.close();
 });
 
+// Covers: docs/backlog/2026-10-23-like-count-analytics.md, acceptance criteria 2, 3 and 7;
+// docs/design/like-count-analytics.md, distribution bars represent the share of valid records.
 test('desktop and mobile render nonblank charts with no horizontal page overflow', async () => {
   const out=process.env.SCREENSHOT_DIR || '/tmp/like-count-analytics';
   fs.mkdirSync(out,{recursive:true});
@@ -169,6 +190,7 @@ test('desktop and mobile render nonblank charts with no horizontal page overflow
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), 'expanded data table must fit');
         await page.locator('summary').filter({hasText:'作品数据'}).click();
       } else {
+        const validCounts = counts.filter(count => count !== null);
         const rows = await page.locator('[data-count-choice]').evaluateAll(buttons => buttons.map(button => {
           const bar = button.querySelector('.like-distribution__bar');
           const plot = button.querySelector('.like-distribution__plot');
@@ -182,10 +204,11 @@ test('desktop and mobile render nonblank charts with no horizontal page overflow
             label: label?.textContent,
           };
         }));
+        assert.deepEqual(rows.map(row => row.count), [...new Set(validCounts)].sort((a, b) => a - b));
         for (const [index, row] of rows.entries()) {
-          const matches = counts.filter(count => count === row.count).length;
+          const matches = validCounts.filter(count => count === row.count).length;
           assert.equal(row.label, `${matches} 首`);
-          assert(Math.abs(row.barWidth - row.plotWidth * matches / counts.length) < 0.05, 'bar width represents the share of valid songs');
+          assert(Math.abs(row.barWidth - row.plotWidth * matches / validCounts.length) < 0.05, 'bar width represents the share of valid songs');
           assert(row.x === rows[0].x && (!index || row.y > rows[index - 1].y), 'distribution buckets stack vertically');
         }
         const card = await page.locator('.collection-analytics__card').boundingBox();
@@ -221,18 +244,39 @@ test('desktop and mobile render nonblank charts with no horizontal page overflow
 test('music and movie count sorting distinguish invalid counts from a valid zero', async () => {
   for (const kind of ['music', 'movie']) {
     const {page, errors} = await open(kind);
-    await page.locator('.'+kind+'-entry').evaluateAll((entries, prefix) => {
-      entries[0].dataset[prefix+'Count'] = '';
-      entries[1].dataset[prefix+'Count'] = 'NaN';
-      entries[2].dataset[prefix+'Count'] = '0';
-    }, kind);
-    await page.locator('[data-'+kind+'-sort="count"]').click();
-    const groups = await page.locator('.'+kind+'-shelf .collection-group-heading').allTextContents();
-    assert(groups.includes('喜欢次数未记录'));
-    assert(groups.includes('喜欢 0 次'));
-    assert(!groups.some(text => /NaN/.test(text)));
-    const last = await page.locator('.'+kind+'-entry').evaluateAll((entries, prefix) => entries.slice(-2).map(e => e.dataset[prefix+'Count']), kind);
-    assert.deepEqual(last.sort(), ['', 'NaN'].sort());
+    const entries = page.locator(`.${kind}-entry`);
+    const countAttribute = `data-${kind}-count`;
+    await entries.evaluateAll((rows, attribute) => {
+      ['', 'NaN', '0'].forEach((value, index) => {
+        rows[index].setAttribute(attribute, value);
+        rows[index].setAttribute('data-count-fixture', String(index));
+      });
+    }, countAttribute);
+    const expectedOrder = (await readCounts(entries, kind)).sort((a, b) => (b ?? -1) - (a ?? -1));
+
+    await page.locator(`[data-${kind}-sort="count"]`).click();
+    const rows = await page.locator(`.${kind}-shelf > *`).evaluateAll((children, attribute) => {
+      let group = '';
+      const entries = [];
+      for (const child of children) {
+        if (child.matches('.collection-group-heading')) group = child.textContent;
+        if (child.hasAttribute(attribute)) {
+          entries.push({count: child.getAttribute(attribute), fixture: child.getAttribute('data-count-fixture'), group});
+        }
+      }
+      return entries;
+    }, countAttribute);
+    const actualOrder = rows.map(row => parseRecordedCount(row.count));
+    assert.deepEqual(actualOrder, expectedOrder, 'valid counts descend before every invalid count');
+    const expectedGroups = expectedOrder.map(count => count === null ? '喜欢次数未记录' : `喜欢 ${count} 次`);
+    assert.deepEqual(rows.map(row => row.group), expectedGroups);
+    const groups = await page.locator(`.${kind}-shelf .collection-group-heading`).allTextContents();
+    assert.deepEqual(groups, [...new Set(expectedGroups)]);
+    assert.deepEqual(rows.filter(row => row.fixture !== null).sort((a, b) => a.fixture.localeCompare(b.fixture)), [
+      {count: '', fixture: '0', group: '喜欢次数未记录'},
+      {count: 'NaN', fixture: '1', group: '喜欢次数未记录'},
+      {count: '0', fixture: '2', group: '喜欢 0 次'},
+    ]);
     assert.deepEqual(errors, []);
     await page.close();
   }

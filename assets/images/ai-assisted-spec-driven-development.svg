@@ -18,7 +18,7 @@
 <text x="71" y="412.6" text-anchor="start" font-size="20" font-weight="400" fill="#455E7C">B 能入队但迟迟不执行，算通过吗？</text>
 <rect x="646" y="303" width="468" height="143" rx="19" fill="#F4F8FE" stroke="#C9D8EB" stroke-width="2"/>
 <text x="665" y="342.6" text-anchor="start" font-size="28" font-weight="700" fill="#182844">同一个约定好的业务场景</text>
-<text x="666" y="380.6" text-anchor="start" font-size="20" font-weight="400" fill="#455E7C">假如 A 有约定积压，当 B 提交导出，</text>
+<text x="666" y="380.6" text-anchor="start" font-size="20" font-weight="400" fill="#455E7C">假如 A 有积压，当系统受理 B 的导出请求，</text>
 <text x="666" y="412.6" text-anchor="start" font-size="20" font-weight="400" fill="#455E7C">那么 B 要在约定时限内开始处理。</text>
 <rect x="1241" y="303" width="468" height="143" rx="19" fill="#E9F5F0" stroke="#C9D8EB" stroke-width="2"/>
 <text x="1260" y="342.6" text-anchor="start" font-size="28" font-weight="700" fill="#182844">验收测试驱动开发（ATDD）</text>
@@ -102,8 +102,8 @@
 <text x="71" y="1094.6" text-anchor="start" font-size="20" font-weight="400" fill="#455E7C">按开工材料校准范围，再实现。</text>
 <rect x="648" y="985" width="464" height="137" rx="19" fill="#FFFFFF" stroke="#C9D8EB" stroke-width="2"/>
 <text x="667" y="1021.1" text-anchor="start" font-size="24" font-weight="700" fill="#182844">Claude Code</text>
-<text x="668" y="1062.6" text-anchor="start" font-size="20" font-weight="400" fill="#455E7C">打开同一仓库；确认加载规则。</text>
-<text x="668" y="1094.6" text-anchor="start" font-size="20" font-weight="400" fill="#455E7C">有 CLAUDE.md 时可引用 AGENTS.md。</text>
+<text x="668" y="1062.6" text-anchor="start" font-size="20" font-weight="400" fill="#455E7C">新版支持直接读取 AGENTS.md。</text>
+<text x="668" y="1094.6" text-anchor="start" font-size="20" font-weight="400" fill="#455E7C">有 CLAUDE.md 时可用 @AGENTS.md 导入。</text>
 <rect x="1259" y="985" width="450" height="137" rx="19" fill="#FFFFFF" stroke="#C9D8EB" stroke-width="2"/>
 <text x="1278" y="1021.1" text-anchor="start" font-size="24" font-weight="700" fill="#182844">Google Antigravity</text>
 <text x="1279" y="1062.6" text-anchor="start" font-size="20" font-weight="400" fill="#455E7C">打开仓库工作区；读取 AGENTS.md。</text>

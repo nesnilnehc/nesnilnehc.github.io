@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="624" viewBox="0 0 400 390"
+     role="img" aria-labelledby="title" aria-describedby="desc">
+  <title id="title">规格驱动开发</title>
+  <desc id="desc">团队把需求写成规格，明确触发条件、预期行为和验收标准。规格分别指导方案与实现、提供验收依据。AI 可协助实现，团队对照同一份规格核对代码的实际运行结果。</desc>
+
+  <style>
+    @media (pointer: coarse) {
+      :root {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 400 / 390;
+      }
+    }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="8" refY="4"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#546B5E"/>
+    </marker>
+  </defs>
+
+  <rect width="400" height="390" fill="#F6F1E8"/>
+
+  <g fill="none" stroke="#546B5E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 117V144" marker-end="url(#arrow)"/>
+    <path d="M200 236V252H100V276" marker-end="url(#arrow)"/>
+    <path d="M200 252H300V276" marker-end="url(#arrow)"/>
+    <path d="M176 335H224" marker-end="url(#arrow)"/>
+  </g>
+
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#282D26">
+    <text x="24" y="43" font-size="29" font-weight="700">规格驱动开发</text>
+
+    <g>
+      <rect x="24" y="67" width="352" height="50" rx="10" fill="#FFFDF8" stroke="#C9BCA8"/>
+      <text x="43" y="99" font-size="22" font-weight="700">需求</text>
+      <text x="108" y="98" font-size="19" fill="#514C40">要解决的问题</text>
+    </g>
+
+    <g>
+      <rect x="24" y="144" width="352" height="92" rx="10" fill="#29463C"/>
+      <text x="43" y="182" font-size="29" font-weight="700" fill="#FFFFFF">规格</text>
+      <text x="357" y="181" text-anchor="end" font-size="19" fill="#DEEAE0">团队确认</text>
+      <text x="43" y="215" font-size="20" fill="#FFFFFF">触发条件 · 预期行为 · 验收标准</text>
+    </g>
+
+    <g>
+      <rect x="24" y="276" width="152" height="90" rx="10" fill="#FFFDF8" stroke="#C9BCA8"/>
+      <text x="42" y="306" font-size="22" font-weight="700">方案与实现</text>
+      <text x="42" y="333" font-size="19" fill="#514C40">按规格写代码</text>
+      <text x="42" y="356" font-size="19" fill="#514C40">AI 可协助</text>
+    </g>
+
+    <text x="200" y="322" text-anchor="middle" font-size="19" fill="#415449">代码</text>
+
+    <g>
+      <rect x="224" y="276" width="152" height="90" rx="10" fill="#FFFDF8" stroke="#C9BCA8"/>
+      <text x="242" y="306" font-size="22" font-weight="700">验收</text>
+      <text x="242" y="333" font-size="19" fill="#514C40">对照同一规格</text>
+      <text x="242" y="356" font-size="19" fill="#514C40">核对运行结果</text>
+    </g>
+  </g>
+</svg>

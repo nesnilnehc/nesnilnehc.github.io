@@ -1,89 +1,67 @@
 ---
 layout: post
-title: "AI 辅助的规格驱动开发：从一个业务例子到可验收的代码"
-description: "AI 能把代码写完，但测试全绿不一定说明业务做对了。以多租户导出为例，区分 SBE、BDD、ATDD 和 TDD，把需求、实施计划与验收证据连起来，并说明如何把同一份规格交给 Codex、Claude Code 或 Antigravity。"
+title: "规格驱动开发"
+description: "规格驱动开发用同一份可验证的规格指导实现和验收。以多租户导出为例，说明规格怎样约束 AI 给出的方案、不同测试各自检查什么，以及规格怎样成为持续维护的业务约定或生成代码的依据。"
 date: 2026-12-01 09:00:00 +0800
-modified_date: 2026-12-01 13:08:18 +0800
-update_note: "补充可复测的多租户导出验收用例和 Claude Code 的项目指令加载方式，统一图文的计时口径。"
+modified_date: 2026-12-01 15:06:28 +0800
+update_note: "以原版关系图串起行为规则、实现与验收，以及规格的演化。"
 categories: [tech]
-tags: [AI, 软件工程, Codex, 需求工程, 测试]
-article_type: guide
-difficulty: intermediate
+tags: [AI, 软件工程, 需求工程, 测试]
+article_type: concept
+difficulty: beginner
 content_score: 8.0
-score_basis: "用一个贯穿始终的例子给出可复用的开工和验收做法，并对照官方工具文档；示例未用生产环境实测，不用于判断性能或工具优劣。"
+score_basis: "用一个示意案例、关系图和原始论文说明规格怎样驱动实现与验收，演化判断主要依据研究原型和评测。"
 permalink: /tech/ai-assisted-spec-driven-development/
 ---
 
-AI 把两个租户的导出任务分开存了，调度测试也通过了。可租户 A 一积压，租户 B 的任务还是迟迟不开始。这算完成了「导出任务隔离」吗？
+租户 A 的导出任务有积压，系统还有空闲工作线程。租户 B 的任务成功入队，系统受理后 3 秒才开始读取数据。这算隔离成功吗？
 
-**先把业务上的通过条件定下来，再让同一份规格指导实现和验收。** 复杂改动先确认技术方案有没有覆盖关键场景；交付时，看对应版本实际跑出了什么结果，而不是只看「测试通过」。这就是本文所说的 AI 辅助规格驱动开发（Spec-Driven Development，SDD）。AI 可以帮忙整理、设计和写代码；规格仍由团队确认。
+假如团队事先约定「租户 A 有积压、系统仍有空闲工作线程时，B 的任务必须在请求受理后 2 秒内开始读取数据」，这个结果就不通过。**规格驱动开发（Spec-Driven Development，SDD）用同一份可验证的规格指导实现和验收。**
 
-[打开关系图原图]({{ '/assets/images/ai-assisted-spec-driven-development.svg' | relative_url }})
+## 同一份规格怎样驱动开发
+{: id="原版概念与工具关系图"}
+
+同一份规格指导方案与实现，交付时再依据规格和验收用例核对运行结果。图中的「开始处理」在本例指实际开始读取数据。2 秒从系统受理 B 的请求时算起，适用于 A 有积压且系统仍有空闲工作线程的场景。
+
+[打开原版大图]({{ '/assets/images/ai-assisted-spec-driven-development.svg' | relative_url }}) · [手机看简图]({{ '/assets/images/spec-driven-development-overview.svg' | relative_url }})
+{: id="什么时候才需要规格工具"}
 
 <img
   src="{{ '/assets/images/ai-assisted-spec-driven-development.svg' | relative_url }}"
-  alt="AI 辅助规格驱动开发关系图：用业务例子澄清规则，开工前定验收用例；需求和用例交给任一编程助手实现，再按原用例验收。29148 是质量参考，项目管理平台、代码仓库和规格工作流可以独立选择。"
+  alt="多租户导出规格驱动开发关系图。团队先用场景确认需求和验收用例，编程助手据此实现。交付时按开工前确定的同一用例核对运行结果。图中还列出相关测试方法与可选工具。"
   width="1760"
   height="1801"
   loading="lazy">
 
-## 同一个例子，为什么会用到三种实践？
+分开队列后，共用线程仍可能优先领取 A 的任务。为了达到规格约定的时限，AI 可以提出优先把空闲线程分给尚未占用线程的租户，并按确认的方案写代码和测试。
+{: id="开工时给-ai-哪些材料"}
 
-拿一个示意场景来说：租户 A 有导出积压，租户 B 提交新任务。有人认为“能提交”就算隔离，有人认为“必须及时开始处理”才算。两个解释都能写出全绿的测试，却对应不同的系统行为。
+用开头的失败例子澄清「开始」指开始读取数据，这是**实例化规格（SBE）**。产品、研发和测试一起讨论系统行为，并用「假如、当、那么」这样的场景表达，是**行为驱动开发（BDD）**的做法。[^examples]
+{: id="同一个例子为什么会用到三种实践"}
 
-1. **实例化规格（Specification by Example，SBE）**用例子来发现并解决这个分歧。拿“B 已成功入队，但一直没开始处理”来问：算通过吗？如果答案是不算，这个例子就改变了规格，需求必须写清 B 最晚什么时候开始，而不只是“提交成功”。
-2. **行为驱动开发（Behavior-Driven Development，BDD）**让产品、研发、测试一起把行为谈清楚，记成可观察的场景，合适时自动化并用于回归。[Cucumber 的说明](https://cucumber.io/docs/bdd/)把这些活动称为发现、表达和自动化。
-3. **验收测试驱动开发（Acceptance Test-Driven Development，ATDD）**把商定的场景在开工前定成验收测试，用它约束实现，再用同一个用例验证交付。只入队不算开始，方案就不能只拆队列而不考虑处理资源受谁占用。[Agile Alliance](https://agilealliance.org/glossary/atdd/)也把这些做法视为有重叠、侧重点不同的实践。
+开工前把 2 秒的规则写成验收测试，并用它指导实现，是**验收测试驱动开发（ATDD）**。实现调度器时，可以用**测试驱动开发（TDD）**先写一个会失败的测试，再写足够的代码使它通过，然后重构。调度测试可以检查 B 有没有被选中。要核对 2 秒时限，验收要记录 B 的请求受理时间和实际开始读取数据的时间。[^testing]
+{: id="复测多租户导出用例"}
 
-同一个场景就能服务这三种实践，不用分别写三份文档。项目管理平台记录需求与验收标准，用例可以直接关联。**规则写“应该怎样”，用例写“怎么观察它是否真的做到”。**
+2004 年，Jonathan S. Ostroff 等人就把测试与契约当作互补的规格。测试核对具体场景，契约可以明确程序调用的前置条件和结果约束。面向编码智能体的 EPIC 研究分析了 114 个开源仓库，把「明确怎样验证」列为规格质量的一项要求。[^ostroff][^epic]
 
-例如，用 Given / When / Then 写一个场景：
+## 从 2 秒改成 1 秒时，规格怎么用
 
-- **假如** A 有约定规模的导出积压；
-- **当**系统受理 B 的一笔导出请求；
-- **那么** B 的任务应在约定上限内开始业务处理，成功入队本身不算开始。
+Birgitta Böckeler 和 Deepak Babu Piskala 都讨论了规格的三种用法。区别在于实现交付后，团队还会怎样使用规格。[^sdd-modes]
 
-这是用于讨论的例子，积压量、上限和计时事件要由团队确认。对规则，可用 [EARS（Easy Approach to Requirements Syntax）](https://alistairmavin.com/ears/)区分已有条件、触发事件和系统响应。对需求工程整体，可参考 [ISO/IEC/IEEE 29148:2018](https://www.iso.org/standard/72089.html) 来审需求过程与产物的质量。两者的作用不同：前者帮助组织句子，后者是需求工程标准，都不能替团队决定阈值。
+- **规格先行（Spec-first）。** 写清这次的 1 秒要求，用于这次实现和验收。
+- **持续维护规格（Spec-anchored）。** 把现行规格和验收用例里的 2 秒改成 1 秒，重新验证当前实现，按验证结果调整代码。
+- **以规格为源（Spec-as-source）。** 团队通过修改规格和重新生成实现来维护生成的代码。时限收紧到 1 秒时，修改规格里的约定，再生成对应的实现。要生成调度逻辑，规格还需写明接口和资源约束。
 
-## 开工时给 AI 哪些材料？
+已有研究在试验怎样把规格、代码和验证结果连起来。Spec Growth Engine 原型比对规格依赖与代码的导入关系，并关联测试记录。PACE 基准根据代码和执行证据逐项核对验收条件。在这个例子里，可以把 1 秒规则关联到实现和验收测试。每次变更运行相关测试，把结果与受测的代码版本关联，就能追溯哪一版满足这条规则。[^growth][^pace]
 
-项目管理平台（如 Jira、Azure Boards）保留需求编号、规则和验收用例链接。代码管理平台（如 GitHub、GitLab）保留仓库、目标分支和变更记录。开工时，把以下内容交给一个编程助手即可：
+## 参考资料
 
-- **要做什么**：需求编号、助手可读的需求正文或链接，以及关联的验收用例。
-- **去哪里做**：仓库、分支基线和仓库通用约定。单次需求不要重复写进项目规则文件。
-- **哪些决定已确认**：复杂改动附实施计划，注明改动范围、不改什么、怎么验证。缺少业务约定时，先指出缺项，不让助手替业务方填阈值。
+相关研究另见 [ai-era-software 资料目录](https://github.com/nesnilnehc/ai-era-software)。
 
-Codex 和 Google Antigravity 可从仓库读取 `AGENTS.md`。 [Codex 项目指令](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [Antigravity 项目规则](https://antigravity.google/docs/rules/)
-
-Claude Code 从 v2.1.277 起支持直接读取 `AGENTS.md`。工作目录及上级目录都没有 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md` 时，默认直接加载 `AGENTS.md`。已有这些文件时，可在 `CLAUDE.md` 中按相对路径导入（同目录单独写一行 `@AGENTS.md`），也可在 `/config` 的 `Project instructions` 中选择 `claude-md-and-agents-md`，同时加载两类文件。 [Claude Code 项目指令](https://code.claude.com/docs/en/memory#agentsmd)
-
-助手仍需具备项目管理平台的读取权限。链接无法打开时，提供获准分享的正文或摘要。
-
-实现中，可以用[测试驱动开发（Test-Driven Development，TDD）](https://agilealliance.org/glossary/tdd/)推进小步代码设计：先写一个会因缺少预期行为而失败的调度测试，通过后再重构。契约式设计（Design by Contract，DbC）则明确组件的前置条件、后置条件和不变量。例如，更新任务时不得改动其他租户的任务状态。**这些检查有价值，但调度选中了 B，不代表 B 在实际负载下已按时开始处理。**
-
-## 什么时候才需要规格工具？
-
-先把需求、方案和验收串起来即可。只有在同一个问题反复出现时，才值得用工具把对应做法固定下来。
-
-| 工具 | 它最强调什么 | 何时优先考虑 |
-| --- | --- | --- |
-| [AWS Kiro](https://kiro.dev/docs/specs/quick-plan/) | 产品内串联需求、设计和任务；原生文件为 `requirements.md`、`design.md`、`tasks.md` | 团队希望在同一个产品里审阅和执行 |
-| [GitHub Spec Kit](https://github.github.io/spec-kit/quickstart.html) | 在仓库管理 `spec.md`、`plan.md`、`tasks.md`，用模板和工作流组织任务 | 团队希望统一仓库工作流，但不只用一种助手 |
-| [OpenSpec](https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md) | 分开记录现行规格与本次变更；按新增、修改、删除等合回现行规格 | 存量系统频繁改版，需要清楚区分本来怎样和这次改了什么 |
-| [BMad Method](https://docs.bmad-method.org/reference/ticket-tree/) | 以任务树、`tickets.toml` 和故事文档组织工作，强调角色协作与依赖 | 工作需要跨产品、设计、架构与研发协商 |
-
-[Spec Kit 可以集成不同编程助手](https://github.github.io/spec-kit/integrations/index.html)。这表示同一套仓库工作流可以换执行助手，不表示 Kiro 的原生规格或 OpenSpec 的变更文件能自动互换。迁往 OpenSpec 时，仍要区分既有行为与本次改动；批注、批准和任务状态也不能只靠复制正文来迁移。
-
-## 复测多租户导出用例
-
-下面把同一个场景写成 `EXPORT-01 v1`。任务数、时限和记录均为示意。实际使用时先由团队确认这些条件。
-
-1. **准备负载。** 在清空队列的测试环境部署候选版，启动 2 个导出工作线程，先暂停其中一个领取任务。提交租户 A 的任务，等第一个线程开始读取数据后，用测试夹具将其阻塞。再提交 20 个 A 的导出任务，确认它们都在排队。测试期间，任何开始处理 A 任务的线程都在此处阻塞，直到 B 的请求被受理后第 8 秒统一放行。
-2. **触发并计时。** 提交租户 B 的 1 个导出任务。在系统受理请求时记录 `accepted`，由测试夹具在 100 ms 内恢复第二个线程领取任务并记录恢复时间。B 的工作线程实际开始读取待导出数据时记录 `export_started`。用同一个单调时钟记录事件，按任务 ID 配对，从 `accepted` 开始计时。
-3. **判定并复测。** 若缺少受理时间、第二个线程未在 100 ms 内恢复，或观测不足以判定，记录为未验证。等待不超过 2 秒为通过。超过 2 秒才开始，或持续观测到超过 2 秒仍未开始，均为失败。复测前清空队列并重置测试夹具，保持线程数、积压量和用例版本一致。
-
-示例记录使用候选版 `rc.3` 和用例 `EXPORT-01 v1`。以任务 `B-01` 的受理时刻为 `0 ms`，第二个线程在 `12 ms` 恢复领取任务，B 在 `480 ms` 开始读取数据。等待 `480 ms`，低于 `2000 ms` 的上限，判定通过。
-
-把**需求编号、代码变更链接、验收证据**关联起来。记录候选版本、用例版本、测试环境和原始事件，方便团队用同样的口径复测。
-
-第一次试用，选一个容易误解的边界场景就够了。验证这条链能不能跑通，再决定是否要增加模板或工具。
+[^examples]: [Gojko Adzic（2011），《Specification by Example》](https://www.manning.com/books/specification-by-example) · [Cucumber 的 BDD 指南](https://cucumber.io/docs/bdd/)
+[^testing]: [Agile Alliance 的 ATDD 说明](https://agilealliance.org/glossary/atdd/) · [Agile Alliance 的 TDD 说明](https://agilealliance.org/glossary/tdd/)
+[^ostroff]: [Jonathan S. Ostroff、David Makalsky 与 Richard F. Paige（2004），《Agile Specification-Driven Development》](https://www.eecs.yorku.ca/~jonathan/publications/2004/xp2004.pdf)
+[^epic]: [Bruno Claudino 等（2026），《The EPIC Framework for Spec-Driven Development》](https://arxiv.org/abs/2610.07534) · [研究采用的需求工程标准 ISO/IEC/IEEE 29148:2018](https://www.iso.org/standard/72089.html)
+[^sdd-modes]: [Birgitta Böckeler（2025 年初版），《Understanding Spec-Driven-Development》](https://birgitta.info/posts/spec-driven.html) · [Deepak Babu Piskala（2026），《Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants》](https://arxiv.org/abs/2602.00180)
+[^growth]: [Hartwig Grabowski（2026），《Implementing the Spec Growth Engine: Preventing Spec-Code Divergence, and Growing the Spec with Agents》](https://arxiv.org/abs/2610.11725)
+[^pace]: [Tianqi Liu 等（2026），《When Coding Agents Outpace Review: Evaluating PRD-Driven Development in Mature Enterprise Repositories》](https://arxiv.org/abs/2610.26394)

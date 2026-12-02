@@ -1,4 +1,33 @@
 ---
+- title: Give In to Me
+  id: michael-jackson-give-in-to-me
+  count: 1
+  original_title: Give In to Me
+  artist: Michael Jackson
+  artists:
+  - Michael Jackson
+  lyricists:
+  - Michael Jackson
+  - Bill Bottrell
+  composers:
+  - Michael Jackson
+  - Bill Bottrell
+  release_title: Dangerous
+  date: '1991-11-26'
+  date_label: 专辑发行
+  languages:
+  - en
+  primary_genre: rock
+  genres: []
+  tags: []
+  note: 吉他独奏由 Slash 演奏。
+  listen_links:
+  - label: Apple Music
+    url: https://music.apple.com/us/song/give-in-to-me/322847195
+  - label: Spotify
+    url: https://open.spotify.com/track/1euDTbMNRPNfKd8zZz4zTT
+  - label: YouTube
+    url: https://www.youtube.com/watch?v=dqjP5rTOQFc
 - title: 我的新衣
   id: vava-wo-de-xin-yi
   count: 1

@@ -1,4 +1,31 @@
 ---
+- title: Earth Song
+  id: michael-jackson-earth-song
+  count: 1
+  original_title: Earth Song
+  artist: Michael Jackson
+  artists:
+  - Michael Jackson
+  lyricists:
+  - Michael Jackson
+  composers:
+  - Michael Jackson
+  release_title: 'HIStory: Past, Present and Future, Book I'
+  date: '1995-06-20'
+  date_label: 专辑发行
+  languages:
+  - en
+  primary_genre: pop
+  genres: []
+  tags: []
+  note: ''
+  listen_links:
+  - label: Apple Music
+    url: https://music.apple.com/us/song/earth-song/310505593
+  - label: Spotify
+    url: https://open.spotify.com/track/4GCGH6TJ69neckwITeBFXK
+  - label: YouTube
+    url: https://www.youtube.com/watch?v=gbAd62jzrNI
 - title: Give In to Me
   id: michael-jackson-give-in-to-me
   count: 1

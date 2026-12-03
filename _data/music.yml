@@ -5556,3 +5556,32 @@
     url: https://www.joox.com/my-en/single/NvsLKpHt5O0vSpUe7XSmgQ%3D%3D
   - label: Apple Music
     url: https://music.apple.com/us/album/so-hot-ep/1698682666
+- title: Love Options
+  id: bestie-love-options
+  count: 1
+  original_title: 연애의 조건
+  artist: BESTie
+  artists:
+  - BESTie
+  lyricists:
+  - 勇敢兄弟
+  composers:
+  - 勇敢兄弟
+  release_title: Love Options - Single
+  date: '2013-10-17'
+  date_label: 数字发行
+  languages:
+  - ko
+  primary_genre: pop
+  genres: []
+  tags:
+  - girl-group
+  - k-pop
+  note: ''
+  listen_links:
+  - label: Apple Music
+    url: https://music.apple.com/us/album/love-options/727452822?i=727452833
+  - label: Spotify
+    url: https://open.spotify.com/track/63gCdrDtZlt1PMIGrzYEqt
+  - label: YouTube
+    url: https://www.youtube.com/watch?v=NPqtL1dtrlA

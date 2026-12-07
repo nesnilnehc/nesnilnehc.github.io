@@ -1,4 +1,31 @@
 ---
+- title: Clearing
+  id: grouper-clearing
+  count: 1
+  original_title: Clearing
+  artist: Grouper
+  artists:
+  - Grouper
+  lyricists:
+  - Grouper
+  composers:
+  - Grouper
+  release_title: Ruins
+  date: '2014-10-31'
+  date_label: 专辑发行
+  languages:
+  - en
+  primary_genre: folk
+  genres: []
+  tags: []
+  note: 这首歌于 2011 年在葡萄牙 Aljezur 录制。
+  listen_links:
+  - label: Apple Music
+    url: https://music.apple.com/us/song/909173682
+  - label: Spotify
+    url: https://open.spotify.com/track/3IL43TRkEnh4buGOZ1Brb5
+  - label: Bandcamp
+    url: https://grouper.bandcamp.com/track/clearing
 - title: Earth Song
   id: michael-jackson-earth-song
   count: 1

@@ -103,6 +103,24 @@
   note: 收录于《全唐诗》卷五百三十九。
   source_label: 维基文库《锦瑟》
   source_url: https://zh.wikisource.org/zh-hans/%E9%8C%A6%E7%91%9F
+- id: wen-liu-shi-jiu
+  title: 问刘十九
+  author: 白居易
+  period: 唐
+  region: ''
+  type: 五言绝句
+  form: verse
+  language: zh
+  aliases: []
+  content:
+  - 绿蚁新醅酒，
+  - 红泥小火炉。
+  - 晚来天欲雪，
+  - 能饮一杯无？
+  translated_content: []
+  note: 收录于《全唐诗》卷四百四十。正文采用《中国古代诗歌赏析教程》所录版本。
+  source_label: 南开大学出版社《中国古代诗歌赏析教程》
+  source_url: https://nkup.nankai.edu.cn/info/1046/3462.htm
 - id: jiezi-shu
   title: 诫子书
   author: 诸葛亮

@@ -524,6 +524,54 @@ begin
       errors << "_data/literature.yml: #{title} must not add a Chinese translation to Chinese source text"
     end
 
+    location = "_data/literature.yml: #{title}"
+    if work.key?("pronunciations")
+      pronunciations = work["pronunciations"]
+      if pronunciations.is_a?(Hash)
+        original_text = [title, *Array(content)].grep(String).join
+        pronunciations.each do |character, pinyin|
+          unless character.is_a?(String) && character.match?(/\A\p{Han}\z/)
+            errors << "#{location} pronunciations key #{character.inspect} must be a single Chinese character"
+            next
+          end
+          unless original_text.include?(character)
+            errors << "#{location} pronunciations[#{character}] must refer to a character in the title or content"
+          end
+          spelling = pinyin.is_a?(String) ? pinyin.unicode_normalize(:nfd) : ""
+          unless spelling.match?(/\A(?:[a-z][\u0300\u0301\u0302\u0304\u0308\u030c]*)+\z/) &&
+              spelling.match?(/[\u0300\u0301\u0304\u030c]/)
+            errors << "#{location} pronunciations[#{character}] must be lowercase pinyin with a tone mark"
+          end
+        end
+      else
+        errors << "#{location} pronunciations must be a character-to-pinyin mapping"
+      end
+    end
+
+    if work.key?("story")
+      story = work["story"]
+      if story.is_a?(Hash)
+        paragraphs = story["paragraphs"]
+        unless paragraphs.is_a?(Array) && !paragraphs.empty? && paragraphs.all? { |paragraph| paragraph.is_a?(String) && paragraph.match?(/[^[:space:]]/) }
+          errors << "#{location} story.paragraphs must contain at least one nonblank paragraph"
+        end
+
+        sources = story["sources"]
+        if sources.is_a?(Array) && !sources.empty?
+          sources.each_with_index do |source, index|
+            label = source.is_a?(Hash) ? source["label"] : nil
+            next if label.is_a?(String) && label.match?(/[^[:space:]]/) && absolute_http_url?(source["url"])
+
+            errors << "#{location} story.sources[#{index}] must contain a nonblank label and an absolute HTTP or HTTPS URL"
+          end
+        else
+          errors << "#{location} story.sources must contain at least one source"
+        end
+      else
+        errors << "#{location} story must be a mapping with paragraphs and sources"
+      end
+    end
+
     author = work["author"]
     if author != "佚名" && !person_names.key?(author)
       errors << "_data/literature.yml: #{title} has unmapped author: #{author}"

@@ -481,6 +481,11 @@ h4[id] {
 .poetry-entry {
   border-bottom: 1px solid var(--line);
 
+  rt {
+    color: var(--muted);
+    font: 0.58em/1 sans-serif;
+  }
+
   &[open] {
     background: color-mix(in srgb, var(--surface) 56%, transparent);
   }
@@ -633,6 +638,28 @@ h4[id] {
 
 .poetry-entry__text--translation {
   color: var(--muted);
+}
+
+.post-content .poetry-entry__story {
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.75;
+
+  h2 {
+    margin: 0 0 0.35rem;
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0 0 0.4rem;
+  }
+
+  .poetry-entry__story-sources {
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
 }
 
 .poetry-entry__source {

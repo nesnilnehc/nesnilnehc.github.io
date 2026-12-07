@@ -1,0 +1,8 @@
+{%- assign annotated_text = include.text | escape -%}
+{%- for pronunciation in include.pronunciations -%}
+  {%- capture ruby_annotation -%}
+    <ruby>{{ pronunciation[0] }}<rp>（</rp><rt>{{ pronunciation[1] | escape }}</rt><rp>）</rp></ruby>
+  {%- endcapture -%}
+  {%- assign annotated_text = annotated_text | replace: pronunciation[0], ruby_annotation -%}
+{%- endfor -%}
+{{- annotated_text -}}

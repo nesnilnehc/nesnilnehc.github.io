@@ -10,7 +10,15 @@
   aliases: []
   content:
   - 余尝寓居惠州嘉祐寺，纵步松风亭下，足力疲乏，思欲就林止息。望亭宇尚在木末，意谓是如何得到？良久忽曰：“此间有甚么歇不得处！”由是如挂钩之鱼，忽得解脱。若人悟此，虽兵阵相接，鼓声如雷霆，进则死敌，退则死法，当甚么时也不妨熟歇。
+  pronunciations:
+    祐: yòu
   translated_content: []
+  story:
+    paragraphs:
+    - 绍圣元年（1094 年），苏轼被贬到惠州。这篇短文记他寓居嘉祐寺时的一次散步。走累了，抬头望去，松风亭还在树梢高处。他忽然想到，既然这里也能歇脚，又何必走到亭中？
+    sources:
+    - label: 南方日报《苏轼：玉雪为骨冰为魂》
+      url: https://www.gdjct.gd.gov.cn/zhyw/content/post_30263.html
   note: 收录于《东坡志林》卷一。
   source_label: 维基文库《东坡志林》
   source_url: https://zh.wikisource.org/zh-hans/%E8%A8%98%E9%81%8A%E6%9D%BE%E9%A2%A8%E4%BA%AD
@@ -28,7 +36,18 @@
   - 已是黄昏独自愁，更着风和雨。
   - 无意苦争春，一任群芳妒。
   - 零落成泥碾作尘，只有香如故。
+  pronunciations:
+    卜: bǔ
+    驿: yì
+    着: zhuó
+    碾: niǎn
   translated_content: []
+  story:
+    paragraphs:
+    - 陆游中年曾因坚持抗金而屡遭排挤。《未来讲堂》将这首词放在他几经贬谪的经历中解读，认为驿桥边那株在风雨中仍保有香气的梅花，也是陆游对自身处境和志节的写照。
+    sources:
+    - label: 中国宋庆龄基金会《未来讲堂》
+      url: https://app.xinhuanet.com/news/article.html?articleId=00e82bdd-6cd4-4262-9b08-354fd1ad122b
   note: 收录于《渭南文集》卷四十九。正文采用统编语文教材所录版本。
   source_label: 统编语文八年级下册
   source_url: https://v3.ykt.cbern.com.cn/65/document/030cc3fde02044ef992260b739792925/pdf.pdf
@@ -61,8 +80,16 @@
   - 已是悬崖百丈冰，犹有花枝俏。
   - 俏也不争春，只把春来报。
   - 待到山花烂漫时，她在丛中笑。
+  pronunciations:
+    卜: bǔ
   translated_content: []
-  note: 1961 年 12 月作，取意于陆游的同题词，首次公开发表于 1963 年 12 月出版的《毛主席诗词》。
+  story:
+    paragraphs:
+    - 1961 年 12 月，毛泽东读过陆游的同题词后，沿用原词的词牌和题目，并在词前写道：“读陆游咏梅词，反其意而用之。”在这首词里，风雪中的梅花成了报春的花，等到山花盛开时，便在花丛中笑。
+    sources:
+    - label: 《毛泽东诗词集》收录的词及题记
+      url: https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?_fromV2_=&_from_=&courseId=224743181&knowledgeId=561031155&rtag=
+  note: 此词首次公开发表于 1963 年 12 月出版的《毛主席诗词》。
   source_label: 天津师范大学
   source_url: https://jgb.tjnu.edu.cn/info/1106/1457.htm
 - id: meihua-ji
@@ -81,8 +108,18 @@
   - 芒鞋踏破岭头云。
   - 归来偶把梅花嗅，
   - 春在枝头已十分。
+  pronunciations:
+    偈: jì
+    芒: máng
+    嗅: xiù
   translated_content: []
-  note: 相传为唐代无尽藏比丘尼悟道时所作，亦常题作《悟道诗》或《嗅梅诗》。
+  story:
+    paragraphs:
+    - 相传这是唐代无尽藏比丘尼的悟道诗。偈中人踏破草鞋，遍寻春色，回家后偶然闻到梅香，才发现春天已在眼前。佛门常借这个转折讲向内求道。
+    sources:
+    - label: 佛光山《星云大师全集·本来无一事》
+      url: https://books.masterhsingyun.org/ArticleDetail/artcle14371
+  note: 亦常题作《悟道诗》或《嗅梅诗》。
   source_label: 国家文化记忆库
   source_url: https://tcmb.culture.tw/zh-tw/detail?id=140000000223&indexCode=MOCCOLLECTIONS
 - id: jin-se
@@ -99,7 +136,16 @@
   - 庄生晓梦迷蝴蝶，望帝春心托杜鹃。
   - 沧海月明珠有泪，蓝田日暖玉生烟。
   - 此情可待成追忆，只是当时已惘然。
+  pronunciations:
+    瑟: sè
+    惘: wǎng
   translated_content: []
+  story:
+    paragraphs:
+    - 《锦瑟》化用了庄周梦蝶和望帝化鹃的典故。《庄子》写庄周醒后，一时难辨是自己梦见了蝴蝶，还是蝴蝶梦见了自己。相传蜀王杜宇死后化作杜鹃，仍啼鸣不止。全诗所写何事历来有多种解释，包括悼念亡妻和回顾身世，尚无定论。
+    sources:
+    - label: 香港商务印书馆《中国文学古典精华》
+      url: https://www.classicalchineseliterature.org/article.php?article=%E9%8C%A6%E7%91%9F&class=0&lang=cs&p=0
   note: 收录于《全唐诗》卷五百三十九。
   source_label: 维基文库《锦瑟》
   source_url: https://zh.wikisource.org/zh-hans/%E9%8C%A6%E7%91%9F
@@ -117,7 +163,15 @@
   - 红泥小火炉。
   - 晚来天欲雪，
   - 能饮一杯无？
+  pronunciations:
+    醅: pēi
   translated_content: []
+  story:
+    paragraphs:
+    - 香港教育局的选本将此诗系于元和十二年（817 年）冬，当时白居易任江州司马。题中的刘十九是他的友人，名字不详。诗里新酒已酿、天将下雪，白居易便用这几句诗邀请友人来喝一杯。
+    sources:
+    - label: 香港教育局《小学古诗文诵读材料选编》
+      url: https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/resources/primary/lang/jilei_shi_pdf/jilei_shi_055.pdf
   note: 收录于《全唐诗》卷四百四十。正文采用《中国古代诗歌赏析教程》所录版本。
   source_label: 南开大学出版社《中国古代诗歌赏析教程》
   source_url: https://nkup.nankai.edu.cn/info/1046/3462.htm
@@ -132,8 +186,22 @@
   aliases: []
   content:
   - 夫君子之行，静以修身，俭以养德。非淡泊无以明志，非宁静无以致远。夫学须静也，才须学也，非学无以广才，非志无以成学。淫慢则不能励精，险躁则不能治性。年与时驰，意与日去，遂成枯落，多不接世，悲守穷庐，将复何及！
+  pronunciations:
+    诫: jiè
+    夫: fú
+    泊: bó
+    淫: yín
+    庐: lú
   translated_content: []
-  note: 诸葛亮写给儿子诸葛瞻的家书，后收入《诸葛亮集》。
+  story:
+    paragraphs:
+    - 这封家书一般认为是诸葛亮写给儿子诸葛瞻的。《三国志》另载，建兴十二年（234 年），诸葛亮在给兄长诸葛瑾的信里提到，瞻已八岁，虽聪慧可爱，他却担心孩子过早显露才智，日后难成大器。
+    sources:
+    - label: 统编语文七年级上册
+      url: https://r2-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/8b9c7052-add4-4744-ab04-69d6c180d5d9.pkg/pdf.pdf#page=88
+    - label: 识典古籍《三国志·蜀书·诸葛亮传》
+      url: https://www.shidianguji.com/zh/book/LS0004/chapter/1j7fnuw72367v_209
+  note: 收录于《诸葛亮集》。
   source_label: 维基文库《诸葛亮集》
   source_url: https://zh.wikisource.org/zh-hans/%E8%AB%B8%E8%91%9B%E4%BA%AE%E9%9B%86_(%E5%BC%B5%E6%BE%8D)
 - id: ruzi-ge
@@ -147,9 +215,23 @@
   aliases:
   - 沧浪歌
   content:
-  - 沧浪之水清（qīng）兮，可以濯（zhuó）我缨（yīng）。
-  - 沧浪之水浊（zhuó）兮，可以濯我足。
+  - 沧浪之水清兮，可以濯我缨。
+  - 沧浪之水浊兮，可以濯我足。
+  pronunciations:
+    孺: rú
+    浪: láng
+    清: qīng
+    兮: xī
+    濯: zhuó
+    缨: yīng
+    浊: zhuó
   translated_content: []
+  story:
+    paragraphs:
+    - 《孟子·离娄上》引了这首童谣，也记下孔子的评语。水清可以洗帽带，水浊便只能洗脚。孟子借“自取之也”说明，一个人如何行事，会影响别人怎样对待他。
+    sources:
+    - label: 识典古籍《增订四书析疑·孟子卷四》
+      url: https://www.shidianguji.com/book/JINANLIB06542/chapter/1m2ux3wgqmbzi
   note: 《孟子·离娄上》载“有孺子歌曰”，后世亦称《沧浪歌》。
   source_label: 中国哲学书电子化计划《孟子·离娄上》
   source_url: https://ctext.org/text.pl?if=gb&node=1678&remap=gb

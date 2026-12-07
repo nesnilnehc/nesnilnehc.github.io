@@ -85,7 +85,7 @@ sidebar: false
     <summary class="poetry-entry__summary">
       <span class="poetry-entry__index">{{ poetry_index | prepend: "0" | slice: -2, 2 }}</span>
       <span class="poetry-entry__identity">
-        <span class="poetry-entry__title">{{ work.title }}</span>
+        <span class="poetry-entry__title">{% include poetry-ruby.html text=work.title pronunciations=work.pronunciations %}</span>
         <span class="poetry-entry__byline">{{ work.period }}{% if work.region != "" %}<span aria-hidden="true"> · </span>{{ work.region }}{% endif %}<span aria-hidden="true"> · </span>{% include person-name.html name=work.author %}{% if life.birth %}<span class="poetry-entry__lifespan">（{{ life.label }}）</span>{% endif %}</span>
       </span>
       <span class="poetry-entry__type">{{ work.type }}</span>
@@ -97,9 +97,9 @@ sidebar: false
         {% if work.language != "zh" %}<p class="poetry-entry__version-label">原文</p>{% endif %}
         <blockquote class="poetry-entry__text{% if work.form == 'prose' %} poetry-entry__text--prose{% endif %}">
         {% if work.form == "verse" %}
-        <p>{% for line in work.content %}{{ line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
+        <p>{% for line in work.content %}{% include poetry-ruby.html text=line pronunciations=work.pronunciations %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
         {% else %}
-        {% for paragraph in work.content %}<p>{{ paragraph }}</p>{% endfor %}
+        {% for paragraph in work.content %}<p>{% include poetry-ruby.html text=paragraph pronunciations=work.pronunciations %}</p>{% endfor %}
         {% endif %}
         </blockquote>
       </div>
@@ -115,6 +115,14 @@ sidebar: false
           {% endif %}
         </blockquote>
       </div>
+      {% endif %}
+
+      {% if work.story %}
+      <section class="poetry-entry__story">
+        <h2>作品背景</h2>
+        {% for paragraph in work.story.paragraphs %}<p>{{ paragraph | escape }}</p>{% endfor %}
+        <p class="poetry-entry__story-sources">背景资料：{% for source in work.story.sources %}<a href="{{ source.url | escape }}">{{ source.label | escape }}</a>{% unless forloop.last %} / {% endunless %}{% endfor %}</p>
+      </section>
       {% endif %}
 
       <footer class="poetry-entry__source">

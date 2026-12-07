@@ -1,6 +1,9 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 
 test('poetry author count excludes anonymous works but retains their byline', () => {
   const html = fs.readFileSync('_site/poetry/index.html', 'utf8');
@@ -35,4 +38,67 @@ test('author bylines include lifespan labels and sources without a timeline', ()
   const anonymousNun = html.match(/id="meihua-ji"[\s\S]*?<\/summary>/)[0];
   assert.doesNotMatch(anonymousNun, /poetry-entry__lifespan/);
   assert.doesNotMatch(html, /虚线/);
+});
+
+test('poetry renders pinyin in titles, verse and prose', () => {
+  const html = fs.readFileSync('_site/poetry/index.html', 'utf8');
+  const getWork = id => html.match(new RegExp(`id="${id}"[\\s\\S]*?</details>`))[0];
+
+  assert.match(getWork('meihua-ji'), /poetry-entry__title">梅花<ruby>偈<rp>（<\/rp><rt>jì<\/rt>/);
+  assert.match(getWork('wen-liu-shi-jiu'), /绿蚁新<ruby>醅<rp>（<\/rp><rt>pēi<\/rt><rp>）<\/rp><\/ruby>酒/);
+  assert.match(getWork('ji-you-song-feng-ting'), /嘉<ruby>祐<rp>（<\/rp><rt>yòu<\/rt><rp>）<\/rp><\/ruby>寺/);
+  assert.equal([...getWork('ruzi-ge').matchAll(/<ruby>濯<rp>（<\/rp><rt>zhuó<\/rt>/g)].length, 2);
+  assert.doesNotMatch(getWork('learn-the-rules-like-a-pro'), /<ruby>/);
+});
+
+test('poetry shows sourced background only for works that have it', () => {
+  const html = fs.readFileSync('_site/poetry/index.html', 'utf8');
+  const getWork = id => html.match(new RegExp(`id="${id}"[\\s\\S]*?</details>`))[0];
+
+  const poem = getWork('wen-liu-shi-jiu');
+  assert.match(poem, /<\/blockquote>[\s\S]*?作品背景<\/h2>[\s\S]*?邀请[\s\S]*?jilei_shi_055\.pdf/);
+  assert.match(getWork('meihua-ji'), /作品背景<\/h2>[\s\S]*?相传/);
+  assert.doesNotMatch(getWork('learn-the-rules-like-a-pro'), /作品背景/);
+});
+
+test('content validation rejects malformed poetry annotations and unsourced backgrounds', t => {
+  const root = path.resolve(__dirname, '..');
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'poetry-content-'));
+  t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
+  const data = path.join(fixture, '_data');
+  fs.mkdirSync(data);
+  for (const file of fs.readdirSync(path.join(root, '_data'))) {
+    if (file !== 'literature.yml') fs.symlinkSync(path.join(root, '_data', file), path.join(data, file));
+  }
+  fs.symlinkSync(path.join(root, 'assets'), path.join(fixture, 'assets'));
+
+  const work = {
+    author: '佚名', period: '唐', region: '', type: '诗', form: 'verse', language: 'zh',
+    aliases: [], content: ['绿蚁新醅酒'], translated_content: [], note: '',
+    source_label: '原文', source_url: 'https://example.org/original',
+  };
+  const works = [
+    { ...work, id: 'bad-annotations', title: '注音格式错误', pronunciations: [] },
+    { ...work, id: 'bad-key', title: '错误的注音键', pronunciations: { 新醅: 'xīn pēi' } },
+    { ...work, id: 'absent-character', title: '原文无此字', pronunciations: { 馀: 'yú' } },
+    { ...work, id: 'bad-pinyin', title: '缺少声调', pronunciations: { 醅: 'pei' } },
+    { ...work, id: 'bad-story', title: '背景格式错误', story: true },
+    { ...work, id: 'no-source', title: '缺少背景来源', story: { paragraphs: ['背景。'], sources: [] } },
+    { ...work, id: 'no-story', title: '缺少背景正文', story: { paragraphs: [' '], sources: [] } },
+    { ...work, id: 'bad-source', title: '无效背景链接', story: {
+      paragraphs: ['背景。'], sources: [{ label: '来源', url: '/source' }],
+    } },
+  ];
+  fs.writeFileSync(path.join(data, 'literature.yml'), JSON.stringify(works));
+
+  const result = spawnSync('ruby', [path.join(root, 'script/validate_content.rb')], { cwd: fixture, encoding: 'utf8' });
+  assert.equal(result.status, 1, result.stderr || result.stdout);
+  assert.match(result.stderr, /注音格式错误 pronunciations must be a character-to-pinyin mapping/);
+  assert.match(result.stderr, /错误的注音键 pronunciations.*single Chinese character/);
+  assert.match(result.stderr, /原文无此字 pronunciations.*title or content/);
+  assert.match(result.stderr, /缺少声调 pronunciations.*tone mark/);
+  assert.match(result.stderr, /背景格式错误 story must be a mapping/);
+  assert.match(result.stderr, /缺少背景来源 story\.sources/);
+  assert.match(result.stderr, /缺少背景正文 story\.paragraphs/);
+  assert.match(result.stderr, /无效背景链接 story\.sources\[0\].*HTTP or HTTPS/);
 });

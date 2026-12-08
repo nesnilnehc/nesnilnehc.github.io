@@ -1,4 +1,32 @@
 ---
+- title: Illusion
+  id: park-ji-yoon-illusion
+  count: 1
+  original_title: 환상
+  artist: Park Ji Yoon
+  artists:
+  - Park Ji Yoon
+  lyricists:
+  - J.Y. Park
+  composers:
+  - J.Y. Park
+  release_title: Coming of Age Ceremony
+  date: '2000-07-26'
+  date_label: 专辑发行
+  languages:
+  - ko
+  primary_genre: pop
+  genres:
+  - ballad
+  tags:
+  - k-pop
+  - solo
+  note: ''
+  listen_links:
+  - label: Apple Music
+    url: https://music.apple.com/us/song/illusion/1638683214
+  - label: YouTube
+    url: https://www.youtube.com/watch?v=3RN2Oer_5EY
 - title: Clearing
   id: grouper-clearing
   count: 1

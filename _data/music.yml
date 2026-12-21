@@ -1,4 +1,36 @@
 ---
+- title: LIGHTS IN YOUR EYES
+  id: gummy-b-lights-in-your-eyes
+  count: 1
+  original_title: LIGHTS IN YOUR EYES
+  artist: Gummy B
+  artists:
+  - Gummy B
+  lyricists:
+  - Gummy B
+  - Lil Giant
+  - 云林县兴南国小 113 学年度高年级及直笛队成员
+  composers:
+  - Gummy B
+  - Lil Giant
+  - 云林县兴南国小 113 学年度高年级及直笛队成员
+  release_title: 更好
+  date: '2025-10-01'
+  date_label: 专辑发行
+  languages:
+  - zh
+  - en
+  primary_genre: hip-hop
+  genres: []
+  tags: []
+  note: 这首歌沿用了兴南国小学生为 2024 年 TFT 有感节演出改写的《LOVE MYSELF》部分歌词。
+  listen_links:
+  - label: Apple Music
+    url: https://music.apple.com/us/song/1842090930
+  - label: YouTube
+    url: https://www.youtube.com/watch?v=YWc88Y6K0Mo
+  - label: StreetVoice
+    url: https://streetvoice.com/GummyBBB/songs/829977/
 - title: Illusion
   id: park-ji-yoon-illusion
   count: 1

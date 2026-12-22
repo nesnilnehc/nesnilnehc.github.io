@@ -1,4 +1,29 @@
 ---
+- title: 一夜一夜一夜
+  id: crowd-lu-sleepless-night
+  count: 1
+  original_title: 一夜一夜一夜
+  artist: Crowd Lu
+  artists:
+  - Crowd Lu
+  lyricists:
+  - Haziel
+  composers:
+  - Haziel
+  release_title: 一夜一夜一夜 - Single
+  date: '2025-08-22'
+  date_label: 数字发行
+  languages:
+  - zh
+  primary_genre: pop
+  genres: []
+  tags: []
+  note: 翻唱自河智昊的《一夜未阖眼》。
+  listen_links:
+  - label: Apple Music
+    url: https://music.apple.com/us/song/1833853197
+  - label: YouTube
+    url: https://www.youtube.com/watch?v=do25hszrh9U
 - title: LIGHTS IN YOUR EYES
   id: gummy-b-lights-in-your-eyes
   count: 1

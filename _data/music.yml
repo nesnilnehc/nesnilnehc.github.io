@@ -1,4 +1,28 @@
 ---
+- title: I Found the Love
+  id: kokia-i-found-the-love
+  count: 1
+  original_title: I Found the Love
+  artist: KOKIA
+  artists:
+  - KOKIA
+  lyricists:
+  - KOKIA
+  composers:
+  - KOKIA
+  release_title: I Found You
+  date: '2015-03-18'
+  date_label: 专辑发行
+  languages:
+  - ja
+  primary_genre: pop
+  genres: []
+  tags:
+  - j-pop
+  note: ''
+  listen_links:
+  - label: YouTube
+    url: https://www.youtube.com/watch?v=9zJM5p0Vy_M
 - title: 一夜一夜一夜
   id: crowd-lu-sleepless-night
   count: 1

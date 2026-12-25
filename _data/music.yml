@@ -1,4 +1,25 @@
 ---
+- title: Anxiety
+  id: doechii-anxiety
+  count: 1
+  original_title: Anxiety
+  artist: Doechii
+  artists:
+  - Doechii
+  lyricists:
+  - Doechii
+  release_title: Anxiety - Single
+  date: '2025-03-04'
+  date_label: 数字发行
+  languages:
+  - en
+  primary_genre: hip-hop
+  genres: []
+  tags: []
+  note: ''
+  listen_links:
+  - label: Apple Music
+    url: https://music.apple.com/us/song/1800308810
 - title: I Found the Love
   id: kokia-i-found-the-love
   count: 1

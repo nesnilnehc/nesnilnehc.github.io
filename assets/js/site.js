@@ -68,6 +68,11 @@
       return rightCount - leftCount;
     }
     if (leftDate !== rightDate) return rightDate.localeCompare(leftDate);
+    if (prefix === "book" && !leftDate) {
+      const leftAncient = Boolean(left.dataset.bookPeriod);
+      const rightAncient = Boolean(right.dataset.bookPeriod);
+      if (leftAncient !== rightAncient) return leftAncient ? -1 : 1;
+    }
     if (mode !== "count" && leftCount !== rightCount) return rightCount - leftCount;
     return leftOrder - rightOrder;
   }
@@ -79,6 +84,9 @@
     }
 
     const date = entry.dataset[prefix + "Date"] || "";
+    if (prefix === "book" && !date) {
+      return entry.dataset.bookPeriod ? "古籍" : "首版年份待考";
+    }
     return date.slice(0, 4) || "未知年份";
   }
 

@@ -31,13 +31,22 @@ window.siteSearchItems.push({
 {% endfor %}
 {% for book in site.data.books %}
 {% assign book_title = book.chinese_title | default: book.original_title %}
+{% capture book_meta %}
+  {% if book.work_only %}
+    {% if book.original_publish_date %}{{ book.original_publish_date }} · {% endif %}版本待考
+  {% elsif book.original_publish_date %}
+    {{ book.original_publish_date }}
+  {% else %}
+    {% if book.composition_period %}成书于{{ book.composition_period }} · {% endif %}版本出版 {{ book.edition_publish_date }}
+  {% endif %}
+{% endcapture %}
 {% capture book_search_content %}{{ book.original_title }} {{ book.chinese_title }} {{ book.authors | join: ' ' }} {{ book.translators | join: ' ' }} {{ book.publisher }} {{ book.isbn }} {{ book.note }}{% endcapture %}
 window.siteSearchItems.push({
   kind: "book",
   kindLabel: "书籍",
   title: {{ book_title | jsonify }},
   url: {{ '/books/' | relative_url | jsonify }},
-  meta: {{ book.original_publish_date | jsonify }},
+  meta: {{ book_meta | strip | jsonify }},
   category: {{ book.category | jsonify }},
   tags: {{ book.tags | jsonify }},
   content: {{ book_search_content | strip | jsonify }},

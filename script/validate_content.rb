@@ -41,17 +41,14 @@ MOVIE_REQUIRED_FIELDS = %w[
 ].freeze
 BOOK_REQUIRED_FIELDS = %w[
   original_title
-  chinese_title
   count
   authors
   category
   tags
-  original_publish_date
-  publisher
-  isbn
   source_url
   note
 ].freeze
+BOOK_EDITION_FIELDS = %w[publisher isbn edition_publish_date chinese_publish_date translators].freeze
 ALBUM_REQUIRED_FIELDS = %w[
   id
   title
@@ -415,15 +412,50 @@ begin
   books.each do |book|
     title = book["chinese_title"] || book["original_title"] || "(untitled)"
 
-    BOOK_REQUIRED_FIELDS.each do |field|
+    work_only = book["work_only"] == true
+    if work_only
+      (BOOK_EDITION_FIELDS + ["composition_period"]).each do |field|
+        errors << "_data/books.yml: #{title} unexpected #{field} for work_only" if book.key?(field)
+      end
+    elsif book.key?("work_only")
+      errors << "_data/books.yml: #{title} invalid work_only"
+    end
+
+    required_fields = work_only ? BOOK_REQUIRED_FIELDS : BOOK_REQUIRED_FIELDS + %w[publisher isbn]
+    required_fields.each do |field|
       value = book[field]
-      missing_value = value.nil? || (field != "note" && value == "")
+      missing_value = value.nil? || (field != "note" && value.to_s.strip.empty?)
       errors << "_data/books.yml: #{title} missing #{field}" if missing_value
     end
 
+    unless absolute_http_url?(book["source_url"])
+      errors << "_data/books.yml: #{title} invalid source_url"
+    end
+
+    if book.key?("chinese_title") && book["chinese_title"].to_s.strip.empty?
+      errors << "_data/books.yml: #{title} empty chinese_title"
+    end
+
+    if book.key?("composition_period") && (book["composition_period"].to_s.strip.empty? || book.key?("original_publish_date"))
+      errors << "_data/books.yml: #{title} invalid composition_period"
+    end
+
+    if !work_only && !book.key?("original_publish_date") && !book.key?("edition_publish_date")
+      errors << "_data/books.yml: #{title} missing original_publish_date or edition_publish_date"
+    end
+    %w[original_publish_date edition_publish_date chinese_publish_date].each do |field|
+      next unless book.key?(field)
+
+      date = book[field].to_s
+      year, month, day = date.split("-").map(&:to_i)
+      unless date.match?(/\A\d{4}(?:-\d{2}(?:-\d{2})?)?\z/) && year.positive? && Date.valid_date?(year, month || 1, day || 1)
+        errors << "_data/books.yml: #{title} invalid #{field}"
+      end
+    end
+
     authors = book["authors"]
-    if authors && !authors.is_a?(Array)
-      errors << "_data/books.yml: #{title} authors must be an array"
+    if !authors.is_a?(Array) || authors.empty?
+      errors << "_data/books.yml: #{title} authors must be a non-empty array"
     elsif authors&.any? { |author| author.to_s.strip.empty? }
       errors << "_data/books.yml: #{title} authors must not contain empty names"
     end

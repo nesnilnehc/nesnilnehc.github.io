@@ -26,7 +26,7 @@ sidebar: false
 {% assign book_authors = book_authors | uniq | sort %}
 {% assign book_categories = book_categories | uniq | sort %}
 {% assign book_tags = book_tags | uniq | sort %}
-{% assign books_by_publish = site.data.books | sort: "original_publish_date" | reverse %}
+{% assign books_by_publish = site.data.books | sort: "original_publish_date", "first" | reverse %}
 
 <section class="collection-summary" aria-label="书籍收藏概览">
   <div>
@@ -86,13 +86,13 @@ sidebar: false
 
 <section class="book-shelf" aria-label="喜欢的书籍">
   {% for book in books_by_publish %}
-  <article class="book-entry" data-book-authors="{{ book.authors | join: '|' | escape }}" data-book-category="{{ book.category | escape }}" data-book-tags="{{ book.tags | join: '|' | escape }}" data-book-date="{{ book.original_publish_date }}" data-book-count="{{ book.count | default: 0 }}" data-book-order="{{ forloop.index0 }}">
+  <article class="book-entry" data-book-authors="{{ book.authors | join: '|' | escape }}" data-book-category="{{ book.category | escape }}" data-book-tags="{{ book.tags | join: '|' | escape }}" data-book-date="{{ book.original_publish_date }}" data-book-period="{{ book.composition_period | escape }}" data-book-count="{{ book.count | default: 0 }}" data-book-order="{{ forloop.index0 }}">
     <span class="book-entry__index">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
     {% if book.count %}
     <span class="book-entry__count" aria-label="喜欢 {{ book.count }} 次">喜欢 {{ book.count }} 次</span>
     {% endif %}
     <div class="book-entry__title-group">
-      <h2>{{ book.chinese_title | default: book.original_title }}{% if book.original_title and book.original_title != book.chinese_title %}（{{ book.original_title }}）{% endif %}</h2>
+      <h2>{{ book.chinese_title | default: book.original_title }}{% if book.chinese_title and book.original_title != book.chinese_title %}（{{ book.original_title }}）{% endif %}</h2>
       <ul class="book-entry__tags" aria-label="分类标签">
         <li>{{ book.category }}</li>
         {% for tag in book.tags %}
@@ -111,10 +111,30 @@ sidebar: false
         <dd>{% include person-name-list.html items=book.translators %}</dd>
       </div>
       {% endif %}
+      {% if book.composition_period %}
       <div>
+        <dt>成书</dt>
+        <dd>{{ book.composition_period }}</dd>
+      </div>
+      {% endif %}
+      <div>
+        {% if book.work_only %}
+        <dt>版本</dt>
+        <dd>待考</dd>
+        {% elsif book.original_publish_date %}
         <dt>出版</dt>
         <dd class="book-entry__publish"><time datetime="{{ book.original_publish_date }}">{{ book.original_publish_date | slice: 0, 4 }}</time><span class="book-entry__separator">/</span><span>{{ book.publisher }}</span></dd>
+        {% else %}
+        <dt>版本出版</dt>
+        <dd class="book-entry__publish"><time datetime="{{ book.edition_publish_date }}">{{ book.edition_publish_date }}</time><span class="book-entry__separator">/</span><span>{{ book.publisher }}</span></dd>
+        {% endif %}
       </div>
+      {% if book.work_only and book.original_publish_date %}
+      <div>
+        <dt>首版</dt>
+        <dd><time datetime="{{ book.original_publish_date }}">{{ book.original_publish_date }}</time></dd>
+      </div>
+      {% endif %}
       {% if book.isbn %}
       <div>
         <dt>ISBN</dt>

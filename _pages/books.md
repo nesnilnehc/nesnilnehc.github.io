@@ -111,30 +111,30 @@ sidebar: false
         <dd>{% include person-name-list.html items=book.translators %}</dd>
       </div>
       {% endif %}
-      {% if book.composition_period %}
+      {% if book.original_publish_date %}
+      <div>
+        <dt>原作首版</dt>
+        <dd><time datetime="{{ book.original_publish_date }}">{{ book.original_publish_date | slice: 0, 4 }}</time></dd>
+      </div>
+      {% elsif book.composition_period %}
       <div>
         <dt>成书</dt>
         <dd>{{ book.composition_period }}</dd>
       </div>
       {% endif %}
+      {% assign edition_date = book.edition_publish_date | default: book.chinese_publish_date %}
       <div>
         {% if book.work_only %}
         <dt>版本</dt>
         <dd>待考</dd>
-        {% elsif book.original_publish_date %}
-        <dt>出版</dt>
-        <dd class="book-entry__publish"><time datetime="{{ book.original_publish_date }}">{{ book.original_publish_date | slice: 0, 4 }}</time><span class="book-entry__separator">/</span><span>{{ book.publisher }}</span></dd>
-        {% else %}
+        {% elsif edition_date %}
         <dt>版本出版</dt>
-        <dd class="book-entry__publish"><time datetime="{{ book.edition_publish_date }}">{{ book.edition_publish_date }}</time><span class="book-entry__separator">/</span><span>{{ book.publisher }}</span></dd>
+        <dd class="book-entry__publish"><time datetime="{{ edition_date }}">{{ edition_date }}</time><span class="book-entry__separator">/</span><span>{{ book.publisher }}</span></dd>
+        {% else %}
+        <dt>出版社</dt>
+        <dd>{{ book.publisher }}</dd>
         {% endif %}
       </div>
-      {% if book.work_only and book.original_publish_date %}
-      <div>
-        <dt>首版</dt>
-        <dd><time datetime="{{ book.original_publish_date }}">{{ book.original_publish_date }}</time></dd>
-      </div>
-      {% endif %}
       {% if book.isbn %}
       <div>
         <dt>ISBN</dt>

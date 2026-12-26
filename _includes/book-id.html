@@ -1,0 +1,1 @@
+book-{{ include.book.isbn | default: include.book.original_title | slugify: 'raw' }}

@@ -194,7 +194,17 @@
     });
 
     sortCollection(".book-shelf", ".book-entry", "book", activeFilterValue("[data-book-sort]", "bookSort"));
-    announce("已筛选出 " + visibleCount + " 本书籍。");
+    const selected = [];
+    if (activeAuthor !== "all") selected.push(document.querySelector("[data-book-author-filter].is-active").textContent.trim());
+    if (activeCategory !== "all") selected.push(activeCategory);
+    if (activeTag !== "all") selected.push(activeTag);
+    const message = visibleCount
+      ? "已筛选出 " + visibleCount + " 本书籍。"
+      : "没有符合条件的书籍。请调整筛选条件或选择“全部”。";
+    const status = document.getElementById("book-filter-status");
+    status.hidden = selected.length === 0;
+    status.textContent = selected.length ? "已选 " + selected.join("、") + "。 " + message : "";
+    announce(message);
   }
 
   function applyPoetryFilters(shouldAnnounce) {
@@ -351,32 +361,51 @@
 
     Array.from(document.querySelectorAll(".movie-filter__controls, .music-filter__controls, .book-filter__controls, .poetry-filter__controls")).forEach(function (controls) {
       var toggleClass = controls.classList.contains("movie-filter__controls") ? "movie-filter__toggle" : controls.classList.contains("music-filter__controls") ? "music-filter__toggle" : controls.classList.contains("book-filter__controls") ? "book-filter__toggle" : "poetry-filter__toggle";
-      var existingToggle = controls.nextElementSibling;
-      var wasExpanded = Boolean(existingToggle) && existingToggle.classList.contains(toggleClass) && existingToggle.getAttribute("aria-expanded") === "true";
-      if (existingToggle && existingToggle.classList.contains(toggleClass)) existingToggle.remove();
+      var isBook = controls.classList.contains("book-filter__controls");
+      var toggle = controls.nextElementSibling;
+      if (toggle && !toggle.classList.contains(toggleClass)) toggle = null;
+      var wasExpanded = toggle && toggle.getAttribute("aria-expanded") === "true";
       controls.classList.remove("is-collapsed");
       controls.style.removeProperty("--filter-collapsed-height");
 
       var rowTops = [];
-      Array.from(controls.children).forEach(function (button) {
+      var buttons = Array.from(controls.children);
+      buttons.forEach(function (button) {
         if (!rowTops.includes(button.offsetTop)) rowTops.push(button.offsetTop);
       });
-      if (rowTops.length <= maxRows) return;
+      if (isBook) buttons.forEach(button => { button.inert = false; });
+      if (rowTops.length <= maxRows) {
+        if (toggle && toggle === document.activeElement) {
+          const active = controls.querySelector(".is-active") || buttons[0];
+          active.focus();
+        }
+        if (toggle) toggle.remove();
+        return;
+      }
 
+      var clipped = isBook ? buttons.filter(button => button.offsetTop >= rowTops[maxRows]) : [];
       controls.style.setProperty("--filter-collapsed-height", (rowTops[maxRows] - rowTops[0]) + "px");
-      if (!wasExpanded) controls.classList.add("is-collapsed");
+      if (!toggle) {
+        toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = toggleClass;
+        controls.insertAdjacentElement("afterend", toggle);
+      }
 
-      var toggle = document.createElement("button");
-      toggle.type = "button";
-      toggle.className = toggleClass;
-      toggle.setAttribute("aria-expanded", String(wasExpanded));
-      toggle.textContent = wasExpanded ? "收起" : "展开全部";
-      toggle.addEventListener("click", function () {
-        var isCollapsed = controls.classList.toggle("is-collapsed");
-        toggle.textContent = isCollapsed ? "展开全部" : "收起";
-        toggle.setAttribute("aria-expanded", String(!isCollapsed));
-      });
-      controls.insertAdjacentElement("afterend", toggle);
+      function setExpanded(expanded) {
+        controls.classList.toggle("is-collapsed", !expanded);
+        toggle.textContent = expanded ? "收起" : "展开全部";
+        toggle.setAttribute("aria-expanded", String(expanded));
+        if (!expanded && clipped.includes(document.activeElement)) toggle.focus();
+        clipped.forEach(button => { button.inert = !expanded; });
+      }
+
+      setExpanded(Boolean(wasExpanded));
+      toggle.onclick = function (event) {
+        var expand = toggle.getAttribute("aria-expanded") === "false";
+        setExpanded(expand);
+        if (expand && event.detail === 0 && clipped.length) clipped[0].focus();
+      };
     });
   }
 

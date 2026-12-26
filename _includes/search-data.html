@@ -31,6 +31,7 @@ window.siteSearchItems.push({
 {% endfor %}
 {% for book in site.data.books %}
 {% assign book_title = book.chinese_title | default: book.original_title %}
+{% capture book_id %}{% include book-id.html book=book %}{% endcapture %}
 {% capture book_meta %}
   {% if book.work_only %}
     {% if book.original_publish_date %}{{ book.original_publish_date }} · {% endif %}版本待考
@@ -45,7 +46,7 @@ window.siteSearchItems.push({
   kind: "book",
   kindLabel: "书籍",
   title: {{ book_title | jsonify }},
-  url: {{ '/books/' | relative_url | jsonify }},
+  url: {{ '/books/#' | append: book_id | strip | relative_url | jsonify }},
   meta: {{ book_meta | strip | jsonify }},
   category: {{ book.category | jsonify }},
   tags: {{ book.tags | jsonify }},

@@ -82,11 +82,13 @@ sidebar: false
       {% endfor %}
     </div>
   </div>
+  <p id="book-filter-status" hidden></p>
 </section>
 
 <section class="book-shelf" aria-label="喜欢的书籍">
   {% for book in books_by_publish %}
-  <article class="book-entry" data-book-authors="{{ book.authors | join: '|' | escape }}" data-book-category="{{ book.category | escape }}" data-book-tags="{{ book.tags | join: '|' | escape }}" data-book-date="{{ book.original_publish_date }}" data-book-period="{{ book.composition_period | escape }}" data-book-count="{{ book.count | default: 0 }}" data-book-order="{{ forloop.index0 }}">
+  {% capture book_id %}{% include book-id.html book=book %}{% endcapture %}
+  <article class="book-entry" id="{{ book_id | strip | escape }}" data-book-authors="{{ book.authors | join: '|' | escape }}" data-book-category="{{ book.category | escape }}" data-book-tags="{{ book.tags | join: '|' | escape }}" data-book-date="{{ book.original_publish_date }}" data-book-period="{{ book.composition_period | escape }}" data-book-count="{{ book.count | default: 0 }}" data-book-order="{{ forloop.index0 }}">
     <span class="book-entry__index">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
     {% if book.count %}
     <span class="book-entry__count" aria-label="喜欢 {{ book.count }} 次">喜欢 {{ book.count }} 次</span>

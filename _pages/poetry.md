@@ -7,8 +7,10 @@ permalink: /poetry/
 sidebar: false
 ---
 
-<section class="poetry-profile" aria-label="诗文取向">
-  <p>收录偶然读到、愿意反复回看的诗、偈与短文。篇幅不必长，重要的是能在寥寥数语里，让人重新看见当下。</p>
+<section class="poetry-profile" aria-label="诗文取向" markdown="1">
+收录偶然读到、愿意反复回看的诗、偈与短文。篇幅不必长，重要的是能在寥寥数语里，让人重新看见当下。
+
+[金句 · 专业摘录]({{ '/quotes/' | relative_url }})　香农谈通信的基本问题，IEEE 定义软件工程。
 </section>
 
 {% assign poetry_authors = "" | split: "" %}

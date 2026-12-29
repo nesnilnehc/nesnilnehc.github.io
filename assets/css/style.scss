@@ -2159,6 +2159,10 @@ input:focus-visible,
   font-size: 17px;
   line-height: 1.85;
 
+  sup[id^="fnref:"] {
+    scroll-margin-top: 4rem;
+  }
+
   h2 {
     margin-top: 2.2em;
     padding-bottom: 8px;

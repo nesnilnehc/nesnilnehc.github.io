@@ -15,72 +15,73 @@ async function open(t, width, path = '/books/') {
   return page;
 }
 
-for (const width of [1280, 390]) {
-  test(`book filter keyboard order and focus survive resizing at ${width}px`, async t => {
-    const page = await open(t, width);
-    const controls = page.locator('[data-filter-group="book-author"]');
-    const toggle = page.locator('.book-filter__toggle').first();
-    const visible = await controls.evaluate(group => {
-      const bottom = group.getBoundingClientRect().bottom;
-      return [...group.children].filter(button => button.getBoundingClientRect().bottom <= bottom).length;
-    });
-    const choices = controls.locator('button');
-    await choices.nth(visible - 1).focus();
-    await page.keyboard.press('Tab');
-    assert(await toggle.evaluate(button => button === document.activeElement), 'Tab must skip clipped options');
-    await page.keyboard.press('Enter');
-    assert(await choices.nth(visible).evaluate(button => button === document.activeElement), 'Focus first revealed option');
-    await toggle.focus();
-    const categoryToggle = page.locator('[data-filter-group="book-category"] + button');
-    const previousState = await categoryToggle.isVisible();
-    await page.setViewportSize({ width: width === 390 ? 1280 : 390, height: 760 });
-    await categoryToggle.waitFor({ state: previousState ? 'hidden' : 'visible' });
-    assert(await toggle.evaluate(button => button === document.activeElement), 'Resize must retain focus');
-    await page.keyboard.press('Enter');
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  });
-}
+test('book filters preserve keyboard order and focus when changing widths', async t => {
+  const page = await open(t, 1280);
+  const controls = page.locator('[data-filter-group="book-author"]');
+  const toggle = page.locator('[data-filter-group="book-author"] + .book-filter__toggle');
+  const choices = controls.locator('button');
+  const active = controls.locator('.is-active');
 
-test('book filter status shows active choices, empty results and resets', async t => {
+  assert.equal(await controls.locator('[inert]').count(), 0);
+  assert.equal(await toggle.count(), 0);
+  await page.setViewportSize({ width: 390, height: 760 });
+  await toggle.waitFor({ state: 'visible' });
+  const visible = await controls.evaluate(group => {
+    const bottom = group.getBoundingClientRect().bottom;
+    return [...group.children].filter(button => button.getBoundingClientRect().bottom <= bottom).length;
+  });
+  assert(visible > 0 && visible < await choices.count());
+  await choices.nth(visible - 1).focus();
+  await page.keyboard.press('Tab');
+  assert(await toggle.evaluate(button => button === document.activeElement), 'Tab must skip clipped options');
+  await page.keyboard.press('Enter');
+  assert(await choices.nth(visible).evaluate(button => button === document.activeElement), 'Focus first revealed option');
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+  await page.setViewportSize({ width: 1280, height: 760 });
+  await toggle.waitFor({ state: 'hidden' });
+  assert(await active.evaluate(button => button === document.activeElement), 'Focus returns to the active author');
+  assert.equal(await controls.locator('[inert]').count(), 0);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('book filters show active choices, empty results and resets', async t => {
   const page = await open(t, 390);
   const status = page.locator('#book-filter-status');
   const entries = page.locator('.book-entry:not([hidden])');
   const total = await entries.count();
-  const toggle = page.locator('.book-filter__toggle').first();
+  const toggle = page.locator('[data-filter-group="book-author"] + .book-filter__toggle');
   await toggle.click();
-  await page.locator('[data-book-author-filter="吴兢"]').click();
+  await page.locator('[data-book-author-filter="Mike Cohn"]').click();
   await toggle.click();
   assert.equal(await entries.count(), 1);
   assert(await status.isVisible());
-  assert.match(await status.innerText(), /吴兢.*1 本/);
-  await toggle.click();
-  await page.locator('[data-book-author-filter="Robert B. Cialdini"]').click();
-  await toggle.click();
-  const category = page.locator('[data-filter-group="book-category"]');
-  if (await category.evaluate(group => group.classList.contains('is-collapsed'))) {
-    await page.locator('.book-filter__toggle').nth(1).click();
-  }
-  await page.locator('[data-book-category-filter="古籍"]').click();
+  assert.match(await status.innerText(), /Mike Cohn.*1 本/);
+  await page.locator('[data-book-category-filter="生活"]').click();
   assert.equal(await entries.count(), 0);
-  assert.match(await status.innerText(), /Robert B. Cialdini.*古籍.*没有符合条件的书籍/);
-  await page.locator('[data-book-category-filter="all"]').click();
+  assert.match(await status.innerText(), /Mike Cohn.*生活.*没有符合条件的书籍/);
+  await page.locator('[data-book-category-filter="软件工程"]').click();
+  assert.equal(await entries.count(), 1);
+  await page.locator('[data-book-author-filter="all"]').click();
   assert.equal(await entries.count(), 2);
   assert.match(await status.innerText(), /2 本/);
-  await page.locator('[data-book-author-filter="all"]').click();
+  await page.locator('[data-book-category-filter="all"]').click();
   assert.equal(await entries.count(), total);
   assert(await status.isHidden());
 });
 
-test('each book search result links to its own card, including both editions of 影响力', async t => {
-  const page = await open(t, 390, '/search/?type=book&q=' + encodeURIComponent('影响力'));
-  const links = page.locator('.search-result-title a').filter({ hasText: /^影响力$/ });
-  assert.equal(await links.count(), 2);
-  const hrefs = await links.evaluateAll(items => items.map(link => link.href));
-  assert.notEqual(hrefs[0], hrefs[1]);
+test('each book search result links to its own card and edition', async t => {
+  const page = await open(t, 390, '/search/?type=book&q=' + encodeURIComponent('创新者的窘境'));
+  const links = page.locator('.search-result-title a').filter({ hasText: /^创新者的窘境$/ });
+  assert.equal(await links.count(), 1);
+  const href = await links.first().evaluate(link => link.href);
+  assert.equal(new URL(href).hash, '#book-9787508642802');
   const books = await page.evaluate(() => window.siteSearchItems.filter(item => item.kind === 'book'));
   await links.first().click();
-  await page.waitForURL(hrefs[0]);
+  await page.waitForURL(href);
   await page.waitForFunction(() => {
     const target = document.querySelector(':target');
     return target && target.getBoundingClientRect().top >= 0 && target.getBoundingClientRect().top < innerHeight;

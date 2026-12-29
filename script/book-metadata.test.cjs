@@ -5,8 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-test('book cards separate first publication from the selected edition', () => {
-  const html = fs.readFileSync('_site/books/index.html', 'utf8');
+function bookCards(html) {
   const cards = [...html.matchAll(/<article class="book-entry"[\s\S]*?<\/article>/g)].map(match => match[0]);
   const card = title => {
     const entry = cards.find(item => item.includes('<h2>' + title));
@@ -16,11 +15,18 @@ test('book cards separate first publication from the selected edition', () => {
   const fields = entry => Object.fromEntries([...entry.matchAll(/<dt>([^<]+)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/g)]
     .map(([, label, value]) => [label, value.replace(/<[^>]+>|\s+/g, '')]));
 
+  assert.ok(cards.length);
+  assert.ok(cards.every(entry => !entry.includes('<dt>出版</dt>') && !entry.includes('datetime=""')));
+  return { card, fields };
+}
+
+test('book cards separate first publication from the selected edition', () => {
+  const { card, fields } = bookCards(fs.readFileSync('_site/books/index.html', 'utf8'));
   for (const [title, first, edition, publisher] of [
-    ['瓦尔登湖', '1854', '2009', '上海译文出版社'],
-    ['就业、利息和货币通论', '1936', '1999', '商务印书馆'],
-    ['JavaScript 高级程序设计（第 4 版）', '2005', '2020-09', '人民邮电出版社'],
-    ['驱动力', '2009', '2023-07-01', '中国财政经济出版社'],
+    ['如何阅读一本书', '1940', '2004-01', '商务印书馆'],
+    ['创新者的窘境', '1997', '2014-01', '中信出版社'],
+    ['深度工作', '2016', '2017', '江西人民出版社'],
+    ['软件工程：实践者的研究方法（原书第 9 版）', '1982', '2021-07', '机械工业出版社'],
   ]) {
     const entry = card(title);
     const meta = fields(entry);
@@ -29,25 +35,64 @@ test('book cards separate first publication from the selected edition', () => {
     assert.equal(entry.match(/data-book-date="([^"]+)"/)[1].slice(0, 4), first);
     assert.ok(entry.includes('datetime="' + edition + '"'));
   }
+});
 
-  const novel = fields(card('平凡的世界'));
+test('the books template handles undated editions, ancient works and unconfirmed versions', t => {
+  const root = path.resolve(__dirname, '..');
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'book-render-'));
+  t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(fixture, '_data'));
+  fs.cpSync(path.join(root, '_includes'), path.join(fixture, '_includes'), { recursive: true });
+  for (const page of ['books.md', 'search.md']) {
+    const source = fs.readFileSync(path.join(root, '_pages', page), 'utf8');
+    fs.writeFileSync(path.join(fixture, page), source.replace(/^layout: .*$/m, 'layout: null'));
+  }
+
+  const common = { authors: ['示例作者'], category: '示例', tags: [] };
+  const edition = { ...common, publisher: '示例出版社' };
+  const books = [
+    { ...edition, original_title: '无出版日期', original_publish_date: '1986', isbn: '9787508642802' },
+    { ...edition, original_title: '古籍', composition_period: '西汉', edition_publish_date: '2015-04', isbn: '9787101107517' },
+    { ...edition, original_title: '再版古籍', edition_publish_date: '2015-07', isbn: '9787542651273' },
+    { ...common, original_title: '待考作品', work_only: true, original_publish_date: '2020' },
+    { ...common, original_title: '待考古籍', work_only: true },
+    { ...edition, original_title: '同名书', isbn: '9787547012123', chinese_publish_date: '2010-01-01' },
+    { ...edition, original_title: '同名书', isbn: '9787500432180', chinese_publish_date: '2001-12' },
+  ];
+  fs.writeFileSync(path.join(fixture, '_data/books.json'), JSON.stringify(books));
+  const destination = path.join(fixture, '_site');
+  const build = spawnSync('bundle', [
+    'exec', 'jekyll', 'build', '--source', fixture, '--destination', destination, '--quiet',
+  ], {
+    cwd: root, encoding: 'utf8',
+  });
+  assert.equal(build.status, 0, build.stderr);
+  const read = page => fs.readFileSync(path.join(destination, page, 'index.html'), 'utf8');
+  const html = read('books');
+  const { card, fields } = bookCards(html);
+  const novel = fields(card('无出版日期'));
   assert.equal(novel.原作首版, '1986');
-  assert.equal(novel.出版社, '北京十月文艺出版社');
+  assert.equal(novel.出版社, '示例出版社');
   assert.equal(novel.版本出版, undefined);
 
-  const ancient = fields(card('盐铁论'));
+  const ancient = fields(card('古籍'));
   assert.equal(ancient.成书, '西汉');
-  assert.equal(ancient.版本出版, '2015-04/中华书局');
+  assert.equal(ancient.版本出版, '2015-04/示例出版社');
   assert.equal(ancient.原作首版, undefined);
-  assert.equal(fields(card('塔木德')).原作首版, undefined);
+  assert.equal(fields(card('再版古籍')).原作首版, undefined);
 
-  const work = fields(card('Minimalist Rulebook'));
+  const work = fields(card('待考作品'));
   assert.equal(work.原作首版, '2020');
   assert.equal(work.版本, '待考');
   assert.equal(work.版本出版, undefined);
   assert.equal(work.出版社, undefined);
-  assert.equal(fields(card('毛泽东选集')).原作首版, undefined);
-  assert.ok(cards.every(entry => !entry.includes('<dt>出版</dt>') && !entry.includes('datetime=""')));
+  assert.equal(fields(card('待考古籍')).原作首版, undefined);
+
+  const search = read('search');
+  for (const { isbn } of books.filter(book => book.original_title === '同名书')) {
+    assert.ok(html.includes('id="book-' + isbn + '"'));
+    assert.ok(search.includes('url: "/books/#book-' + isbn + '"'));
+  }
 });
 
 test('book validation distinguishes works, editions and historical periods', t => {

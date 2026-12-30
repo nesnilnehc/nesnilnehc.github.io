@@ -1,4 +1,29 @@
 ---
+- title: Head In The Clouds
+  id: hayd-head-in-the-clouds
+  count: 1
+  original_title: Head In The Clouds
+  artist: Hayd
+  artists:
+  - Hayd
+  lyricists:
+  - Hayd
+  - Micah Premnath
+  composers:
+  - Hayd
+  - Micah Premnath
+  release_title: Changes - EP
+  date: '2021-09-17'
+  date_label: 数字发行
+  languages:
+  - en
+  primary_genre: pop
+  genres: []
+  tags: []
+  note: ''
+  listen_links:
+  - label: Apple Music
+    url: https://music.apple.com/us/song/1583125951
 - title: Anxiety
   id: doechii-anxiety
   count: 1
